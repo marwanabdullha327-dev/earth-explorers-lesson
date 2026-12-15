@@ -61,7 +61,7 @@ window.runQuiz=function(opts){
       var right=0,bySkill={};
       qs.forEach(function(q,n){var ok=ans[n]===q.right;if(ok)right++;if(q.skill){var s=bySkill[q.skill]||(bySkill[q.skill]={ok:0,n:0});s.n++;if(ok)s.ok++}});
       if(diag){
-        var score=right*(data.points||5),path=score<25?1:(score<=75?2:3);
+        var score=right*(data.points||5),path=score<25?1:(score<75?2:3);
         var rec={score:score,path:path,skills:bySkill,time:Date.now()};
         try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}
         resultDiag(rec,data)
