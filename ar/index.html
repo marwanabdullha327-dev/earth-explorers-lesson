@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الواقع المعزز | مركز رصد الأرض</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="../">الرئيسية</a></header>
+<main class="wrap">
+
+<span class="badge">واجهة الهدف</span>
+<h1>النماذج الثلاثة على مكتبك</h1>
+<div class="card"><p>اضغط الزر «ضعه على مكتبك» ووجّه الكاميرا إلى سطح مستوٍ. اضغط الأرقام البرتقالية لتعرف اسم كل جزء ووظيفته، واستمع إلى الصوت.</p>
+<p class="mini">يعمل على أندرويد (Chrome) وعلى آيفون (Safari) دون تحميل تطبيق. وافق على استعمال الكاميرا عند السؤال.</p></div>
+<div class="card" style="padding:6px"><model-viewer id="mv" src="../assets/models/hub.glb" alt="نماذج: طبقات الأرض، الزلزال، البركان" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" camera-orbit="0deg 80deg 5m" camera-target="-3.7m 0m 0m" min-camera-orbit="auto auto 2m" max-camera-orbit="auto auto 30m" shadow-intensity="1" exposure="1.1" style="width:100%;height:340px;border-radius:12px;background:#12263F;--min-hotspot-opacity:1">
+<button slot="ar-button" class="btn" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%)">ضعه على مكتبك</button>
+</model-viewer><div class="row" id="tabs" style="margin-top:8px"><button class="btn" type="button" data-g="0">طبقات الأرض</button><button class="btn alt" type="button" data-g="1">الزلزال</button><button class="btn alt" type="button" data-g="2">البركان</button><button class="btn alt" type="button" data-g="3">الكل</button></div></div>
+<div class="card" id="pinfo"><h3>اضغط رقمًا في النموذج</h3><p>أو اختر الجزء من القائمة أسفل.</p></div>
+<div class="card"><h3>الأجزاء العشرة</h3><div class="row" id="plist"></div></div>
+<div class="card"><div class="row"><a class="btn" href="../goal/classify.html">انتقل إلى نشاط التصنيف</a><a class="btn alt" href="../goal/">عودة إلى واجهة الهدف</a></div></div>
+
+</main>
+<script type="module" src="../assets/vendor/model-viewer.min.js"></script>
+<script>
+(function(){
+var P=[
+ ["القشرة الأرضية","-2.73 .08 .1","a01","الطبقة الصخرية الصلبة التي نعيش فوقها."],
+ ["الوشاح","-3.06 .45 .1","a02","طبقة تقع تحت القشرة، وتتحرك فوق جزئها اللدن صفائح الأرض."],
+ ["اللب الخارجي","-3.47 .39 .1","a03","طبقة سائلة تحيط باللب الداخلي."],
+ ["اللب الداخلي","-3.56 .05 .1","a04","كرة صلبة في مركز الأرض."],
+ ["بؤرة الزلزال","0.65 -1.1 .55","a05","النقطة داخل الأرض التي ينشأ منها الزلزال."],
+ ["المركز السطحي","0.65 .04 .55","a06","نقطة على سطح الأرض فوق البؤرة مباشرة."],
+ ["الصدع","0 -.85 .5","a07","كسر في القشرة الأرضية تتحرك عنده الصخور."],
+ ["فوهة البركان","3.3 1.0 .2","a08","فتحة قمة البركان التي يخرج منها الصهير."],
+ ["فتحة البركان","3.3 .36 .2","a09","ممر يصعد فيه الصهير من خزان الماجما إلى السطح."],
+ ["خزان الماجما","3.3 -.33 .2","a10","مكان تحت الأرض تتجمع فيه الماجما."]
+],mv=document.getElementById("mv"),info=document.getElementById("pinfo"),list=document.getElementById("plist"),au=new Audio(),A=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+var G=[["-3.7m 0m 0m","5m"],["0m -.4m 0m","6.5m"],["3.3m .45m 0m","6m"],["-.1m -.4m 0m","19m"]];
+function focus(g){mv.cameraTarget=G[g][0];mv.cameraOrbit="0deg 80deg "+G[g][1];document.querySelectorAll("#tabs .btn").forEach(function(b,k){b.className=k===g?"btn":"btn alt"})}
+document.querySelectorAll("#tabs .btn").forEach(function(b){b.onclick=function(){focus(+b.dataset.g)}});
+function pick(i){focus(i<4?0:i<7?1:2);var p=P[i];info.innerHTML="<h3>"+A(i+1)+". "+p[0]+"</h3><p>"+p[3]+"</p>";au.pause();au.src="../assets/audio/"+p[2]+".mp3";au.play().catch(function(){});
+ mv.querySelectorAll(".hs").forEach(function(h,k){h.style.background=k===i?"#2FB8B0":"#FF8A3D"})}
+P.forEach(function(p,i){
+ var h=document.createElement("button");h.className="hs";h.slot="hotspot-"+i;h.setAttribute("data-position",p[1]);h.setAttribute("data-normal","0 0 1");h.textContent=A(i+1);
+ h.style.cssText="position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#FF8A3D;color:#12263F;font:700 14px Tajawal,sans-serif;cursor:pointer";
+ h.onclick=function(){pick(i)};mv.appendChild(h);
+ var b=document.createElement("button");b.className="btn alt";b.type="button";b.textContent=A(i+1)+". "+p[0];b.onclick=function(){pick(i)};list.appendChild(b)
+})
+})();
+</script>
+</body>
+</html>
