@@ -48,3 +48,4 @@ th{background:var(--navy3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:480px){body{font-size:17px}h1{font-size:24px}.score{font-size:46px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.btn.ok{border-color:#2FB8B0;color:#2FB8B0}
