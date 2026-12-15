@@ -22,7 +22,7 @@ window.runQuiz=function(opts){
     }
     function show(){
       var q=qs[i];root.innerHTML="";
-      var c=el("div","card");c.innerHTML=head()+(q.bloom?'<span class="badge">'+esc(q.bloom)+'</span>':"")+'<h2 style="margin-top:.5em">'+esc(q.q)+'</h2>';
+      var c=el("div","card");c.innerHTML=head()+(q.bloom?'<span class="badge">'+esc(q.bloom)+'</span>':"")+'<h2 style="margin-top:.5em">'+esc(q.q)+'</h2>'+(q.img?'<img src="'+esc(q.img)+'" alt="'+esc(q.alt||'')+'" style="max-width:100%;height:auto;border-radius:12px;margin:.5em 0">':'');
       var box=el("div");box.setAttribute("role","group");
       q.view.forEach(function(t,k){
         var b=el("button","opt",esc(t));b.type="button";
