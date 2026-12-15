@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسار الثاني | مركز رصد الأرض</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="../">الرئيسية</a></header>
+<main class="wrap">
+
+<span class="badge">المسار الثاني: الراصد</span>
+<h1>مختبر المحاكاة</h1>
+<div class="card"><h3>ما الذي ستتعلمه؟</h3>
+<p>المهارات التي تحتاج إلى دعم: حركة الصفائح، والزلزال والصدع، والبؤرة والمركز السطحي، وأجزاء البركان.</p>
+<p class="mini">الاستراتيجية: الاستقصاء الموجَّه. تجرّب، وتلاحظ، وتستنتج.</p></div>
+
+<div class="card"><h2>المحاكاة ١: طبقات الأرض</h2>
+<p>اسحب كل اسم إلى رقم الحلقة المناسبة في الرسم. وفي الجوال اضغط الاسم ثم اضغط الحلقة.</p>
+<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="مقطع في الأرض بأربع حلقات مرقمة من ١ إلى ٤ من الخارج إلى الداخل" style="display:block;margin:auto;max-width:100%">
+<circle cx="110" cy="110" r="104" fill="#8B5A2B"/><circle cx="110" cy="110" r="94" fill="#E8553D"/><circle cx="110" cy="110" r="58" fill="#FFB347"/><circle cx="110" cy="110" r="28" fill="#FFE08A"/>
+<g font-family="Tajawal" font-weight="700" font-size="14" text-anchor="middle" fill="#0E1B2C"><text x="110" y="15">١</text><text x="110" y="42">٢</text><text x="110" y="82">٣</text><text x="110" y="116">٤</text></g></svg>
+<div id="dndA"><div class="pool row" style="margin:10px 0"><span class="chip" data-v="الوشاح">الوشاح</span><span class="chip" data-v="اللب الداخلي">اللب الداخلي</span><span class="chip" data-v="القشرة الأرضية">القشرة الأرضية</span><span class="chip" data-v="اللب الخارجي">اللب الخارجي</span></div>
+<div class="bins"><div class="bin" data-k="القشرة الأرضية" data-name="الحلقة ١"><h3>الحلقة ١</h3><div class="slot"></div></div><div class="bin" data-k="الوشاح" data-name="الحلقة ٢"><h3>الحلقة ٢</h3><div class="slot"></div></div><div class="bin" data-k="اللب الخارجي" data-name="الحلقة ٣"><h3>الحلقة ٣</h3><div class="slot"></div></div><div class="bin" data-k="اللب الداخلي" data-name="الحلقة ٤"><h3>الحلقة ٤</h3><div class="slot"></div></div></div></div>
+<p class="row"><button class="btn" id="chkA" type="button">تحقق</button></p><div class="fb" id="fbA" aria-live="polite" hidden></div></div>
+
+<div class="card"><h2>المحاكاة ٢: حدّد المركز السطحي</h2>
+<p>سجّلت ثلاث محطات رصد زلزالًا. الدائرة حول كل محطة نصف قطرها بُعد الزلزال عنها. اسحب المؤشر البرتقالي إلى نقطة تقاطع الدوائر الثلاث ثم اضغط تحقق.</p>
+<svg id="map" viewBox="0 0 400 260" style="width:100%;background:#0C1A2C;border-radius:12px;touch-action:none" role="img" aria-label="خريطة فيها ثلاث محطات رصد ودوائر متقاطعة ومؤشر قابل للسحب"></svg>
+<p class="row"><button class="btn" id="chkB" type="button">تحقق</button><button class="btn alt" id="newB" type="button">حالة جديدة</button></p><div class="fb" id="fbB" aria-live="polite" hidden></div></div>
+
+<div class="card" id="fin" hidden><h2>أنجزت المحاكاتين</h2><a class="btn" href="assess.html">اذهب إلى تقييم المسار</a></div>
+
+</main>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/dnd.js"></script>
+<script>
+(function(){
+var okA=false,okB=false;function fin(){if(okA&&okB)document.getElementById("fin").hidden=false}
+var d=initDnd({root:"#dndA"});
+document.getElementById("chkA").onclick=function(){
+ var p=d.placed(),n=Object.keys(p).length,f=document.getElementById("fbA");f.hidden=false;
+ if(n<4){f.className="fb no";f.textContent="ضع الأسماء الأربعة أولًا.";return}
+ var bad=[];document.querySelectorAll("#dndA .bin").forEach(function(b){var c=b.querySelector(".chip");if(!c||c.dataset.v!==b.dataset.k)bad.push(b.dataset.name)});
+ if(!bad.length){okA=true;f.className="fb ok";f.textContent="ممتاز! القشرة فالوشاح فاللب الخارجي السائل فاللب الداخلي الصلب.";fin()}
+ else{f.className="fb no";f.textContent="راجع: "+bad.join("، ")+". تذكّر أن الترتيب من السطح إلى المركز."}
+};
+var NS="http://www.w3.org/2000/svg",map=document.getElementById("map"),E,S,M={x:200,y:130};
+function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function setup(){
+ map.innerHTML="";E={x:rnd(120,280),y:rnd(80,180)};S=[{x:rnd(30,110),y:rnd(30,90)},{x:rnd(290,370),y:rnd(30,100)},{x:rnd(140,260),y:rnd(200,240)}];
+ S.forEach(function(s,i){var r=Math.hypot(s.x-E.x,s.y-E.y);map.appendChild(mk("circle",{cx:s.x,cy:s.y,r:r,fill:"rgba(47,184,176,.08)",stroke:"#2FB8B0","stroke-width":1.6}));map.appendChild(mk("circle",{cx:s.x,cy:s.y,r:6,fill:"#F4EBD9"}));var t=mk("text",{x:s.x+9,y:s.y-8,fill:"#F4EBD9","font-size":13,"font-family":"Tajawal"});t.textContent="المحطة "+EEL.ar(i+1);map.appendChild(t)});
+ M={x:200,y:130};var g=mk("g",{id:"mk",style:"cursor:grab"});g.appendChild(mk("circle",{r:16,fill:"rgba(255,138,61,.25)"}));g.appendChild(mk("path",{d:"M-12 0H12M0 -12V12",stroke:"#FF8A3D","stroke-width":3}));g.appendChild(mk("circle",{r:4,fill:"#FF8A3D"}));g.setAttribute("transform","translate(200 130)");map.appendChild(g);
+ var drag=false;
+ function pos(e){var r=map.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*400,y:(e.clientY-r.top)/r.height*260}}
+ g.addEventListener("pointerdown",function(e){drag=true;g.setPointerCapture(e.pointerId);e.preventDefault()});
+ g.addEventListener("pointermove",function(e){if(!drag)return;var p=pos(e);M.x=Math.max(0,Math.min(400,p.x));M.y=Math.max(0,Math.min(260,p.y));g.setAttribute("transform","translate("+M.x+" "+M.y+")")});
+ g.addEventListener("pointerup",function(){drag=false});
+ var f=document.getElementById("fbB");f.hidden=true
+}
+document.getElementById("chkB").onclick=function(){
+ var f=document.getElementById("fbB"),dist=Math.hypot(M.x-E.x,M.y-E.y);f.hidden=false;
+ if(dist<18){okB=true;f.className="fb ok";f.textContent="أحسنت! تقاطع الدوائر الثلاث يحدّد المركز السطحي، وبؤرة الزلزال تقع تحته داخل الأرض.";
+  var c=mk("circle",{cx:E.x,cy:E.y,r:7,fill:"#FF5A4F"});map.appendChild(c);fin()}
+ else{f.className="fb no";f.textContent="اقتربت أو ابتعدت. ابحث عن النقطة التي تمر بها الدوائر الثلاث معًا."}
+};
+document.getElementById("newB").onclick=setup;setup()
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسار الثالث | مركز رصد الأرض</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="../">الرئيسية</a></header>
+<main class="wrap">
+
+<span class="badge">المسار الثالث: الخبير</span>
+<h1>غرفة العمليات 360</h1>
+<div class="card"><h3>ما الذي ستتعلمه؟</h3>
+<p>إثراء جديد: قوة الزلزال، والتسونامي، وأخطار الزلازل، وحرّات الجزيرة العربية، وأنواع البراكين.</p>
+<p class="mini">الاستراتيجية: حل المشكلات. استدر حول نفسك بالجوال أو اسحب بالفأرة، واضغط الأعمدة البرتقالية الخمسة.</p></div>
+<div class="card" style="padding:6px"><a-scene embedded vr-mode-ui="enabled:false" loading-screen="enabled:false" style="height:420px;width:100%;border-radius:12px">
+ <a-sky color="#12263F"></a-sky>
+ <a-entity position="0 0 0" id="stars"></a-entity>
+ <a-circle rotation="-90 0 0" radius="30" color="#C9B48A"></a-circle>
+ <a-circle rotation="-90 0 0" position="0 .02 0" radius="3.2" color="#12263F"></a-circle>
+ <a-entity position="0 0 -14"><a-cone radius-bottom="5" radius-top="1.1" height="6" position="0 3 0" color="#5A4231"></a-cone><a-cone radius-bottom="1.1" radius-top="0.4" height="0.5" position="0 6.2 0" color="#FF5A2B"></a-cone>
+  <a-sphere radius=".6" position="0 7.2 0" color="#FF8A3D" animation="property:position;from:0 6.6 0;to:0 9.5 0;dur:2200;loop:true;dir:alternate;easing:easeInOutSine"></a-sphere></a-entity>
+ <a-ring id="w1" position="0 .05 0" rotation="-90 0 0" radius-inner="1" radius-outer="1.12" color="#2FB8B0" animation="property:scale;from:1 1 1;to:8 8 8;dur:2400;loop:true"></a-ring>
+ <a-camera position="0 1.6 0" look-controls="reverseMouseDrag:true"><a-cursor color="#FF8A3D" fuse="false" raycaster="objects:.hs"></a-cursor></a-camera>
+</a-scene></div>
+<div class="row" id="hsbar"></div>
+<div class="card" id="info"><h3>اضغط أحد الأعمدة أو الأزرار</h3><p>لم تزر أي محطة بعد.</p></div>
+<div class="card"><b>المحطات التي زرتها: <span id="cnt">٠</span> من ٥</b></div>
+<div class="card" id="fin" hidden><h2>أكملت الجولة</h2><a class="btn" href="assess.html">اذهب إلى تقييم المسار</a></div>
+
+</main>
+<script src="../assets/vendor/aframe.min.js"></script><script src="../assets/js/engine.js"></script>
+<script>
+(function(){
+var H=[
+ {n:"قوة الزلزال",x:-6,z:-5,t:"تُقاس قوة الزلزال بمقياس خاص. كل زيادة بمقدار درجة واحدة تعني طاقة أكبر بنحو ٣٠ ضعفًا، وزيادة درجتين تعني نحو ٩٠٠ ضعف."},
+ {n:"التسونامي",x:6,z:-5,t:"التسونامي أمواج ضخمة تنشأ عادةً عن زلزال في قاع المحيط. حين تصل إلى الشاطئ ترتفع وتدمّر المنشآت القريبة."},
+ {n:"أخطار الزلازل",x:-7,z:3,t:"لا يمكن منع حدوث الزلازل، لكن يمكن تقليل خسائرها. يتدرب السكان على الإجراءات الواجب اتباعها، وتُرصد الزلازل بالأجهزة."},
+ {n:"حرّات الجزيرة العربية",x:7,z:3,t:"الحرّات مساحات واسعة من الصخور البركانية السوداء في الجزيرة العربية. تدل على أن براكين ثارت هناك في الماضي."},
+ {n:"أنواع البراكين",x:0,z:7,t:"البراكين ثلاثة أنواع: النشط الذي ثار حديثًا ويمكن أن يثور من جديد، والساكن، والخامد الذي انتهى نشاطه."}
+],seen={},sc=document.querySelector("a-scene"),bar=document.getElementById("hsbar");
+function open(i){var h=H[i];document.getElementById("info").innerHTML="<h3>"+h.n+"</h3><p>"+h.t+"</p>";seen[i]=1;var c=Object.keys(seen).length;document.getElementById("cnt").textContent=EEL.ar(c);if(c===5)document.getElementById("fin").hidden=false}
+H.forEach(function(h,i){
+ var e=document.createElement("a-cylinder");e.setAttribute("class","hs");e.setAttribute("position",h.x+" 1.2 "+h.z);e.setAttribute("radius",".45");e.setAttribute("height","2.4");e.setAttribute("color","#FF8A3D");
+ e.addEventListener("click",function(){open(i)});sc.appendChild(e);
+ var b=document.createElement("button");b.className="btn alt";b.type="button";b.textContent=h.n;b.onclick=function(){open(i)};bar.appendChild(b)
+});
+})();
+</script>
+</body>
+</html>

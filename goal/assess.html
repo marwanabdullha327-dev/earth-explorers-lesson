@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقييم الهدف التعليمي | مركز رصد الأرض</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="../">الرئيسية</a></header>
+<main class="wrap">
+
+<h1>تقييم الهدف التعليمي</h1><p>عشرة أسئلة تحليل. معيار النجاح: ثماني إجابات صحيحة من عشر.</p><div id="quiz"></div>
+<p class="row"><a class="btn alt" href="../diagnostic/">العودة إلى الاختبار</a></p>
+
+</main>
+<script src="../assets/js/engine.js"></script>
+<script>runQuiz({root:"#quiz",data:"../data/goal-assess.json",mode:"assess",onPass:{href:"../",label:"عد إلى مركز الرصد"},onFail:{href:"./",label:"ارجع إلى واجهة الهدف"}})</script>
+</body>
+</html>

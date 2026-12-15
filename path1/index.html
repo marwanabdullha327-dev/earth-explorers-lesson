@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسار الأول | مركز رصد الأرض</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="../">الرئيسية</a></header>
+<main class="wrap">
+
+<span class="badge">المسار الأول: المتدرب</span>
+<h1>لعبة الهبوط</h1>
+<div class="card"><h3>ما الذي ستتعلمه؟</h3>
+<p>أغلفة الأرض وطبقاتها وحالة كل منها، ثم الصفائح والبؤرة والمركز السطحي والصدع. بعد المسار تنتقل إلى المسار الثاني.</p>
+<p class="mini">الاستراتيجية: التعلم باللعب. جمع النقاط والنجوم والأوسمة.</p></div>
+<div class="card"><b>نقاطك: <span id="pts">٠</span></b> <span class="stars" id="st" aria-label="النجوم"></span><div class="progress"><i id="bar"></i></div></div>
+<div id="game"></div>
+<div id="end" class="card" hidden><h2>انتهت المهمة</h2><p id="medal"></p><a class="btn" href="assess.html">اذهب إلى تقييم المسار</a></div>
+
+</main>
+<script src="../assets/js/engine.js"></script>
+<script>
+(function(){
+var ar=EEL.ar,pts=0,levels=[
+ {t:"المستوى ١: وصّل كل غلاف بوصفه",type:"match",pairs:[["الغلاف الجوي","غازات تحيط بالأرض"],["الغلاف المائي","الماء بحالاته الثلاث"],["الغلاف الحيوي","الكائنات الحية"],["الغلاف الصخري","القشرة وجزء من الوشاح العلوي"]]},
+ {t:"المستوى ٢: رتّب الطبقات من السطح إلى المركز",type:"order",items:["القشرة الأرضية","الوشاح","اللب الخارجي (سائل)","اللب الداخلي (صلب)"]},
+ {t:"المستوى ٣: وصّل المصطلح بمعناه",type:"match",pairs:[["الصفائح","ألواح ضخمة ينقسم إليها الغلاف الصخري"],["بؤرة الزلزال","نقطة داخل الأرض ينشأ منها الزلزال"],["المركز السطحي","نقطة على السطح فوق البؤرة مباشرة"],["الصدع","كسر في القشرة تتحرك عنده الصخور"]]}
+],L=0,star=0,total=levels.reduce(function(a,l){return a+(l.pairs?l.pairs.length:l.items.length)},0),done=0;
+var G=document.getElementById("game");
+function score(n){pts+=n*10;document.getElementById("pts").textContent=ar(pts)}
+function prog(){document.getElementById("bar").style.width=Math.round(done/total*100)+"%"}
+function msg(c,t,ok){var m=c.querySelector(".fb");m.className="fb "+(ok?"ok":"no");m.textContent=t}
+function next(){L++;if(L<levels.length)show();else finish()}
+function finish(){G.innerHTML="";var e=document.getElementById("end");e.hidden=false;var m=pts>=120?"وسام ذهبي":pts>=90?"وسام فضي":"وسام برونزي";document.getElementById("medal").textContent="حصلت على "+m+" بمجموع "+ar(pts)+" نقطة."}
+function show(){
+ var l=levels[L],c=document.createElement("div");c.className="card";c.innerHTML="<h2>"+l.t+"</h2><div class='fb' aria-live='polite'>اختر عنصرًا ثم اختر ما يناسبه.</div><div class='lv'></div>";G.innerHTML="";G.appendChild(c);var lv=c.querySelector(".lv");
+ if(l.type==="match"){
+  var left=l.pairs.map(function(p,i){return {t:p[0],i:i}}),right=EEL.shuffle(l.pairs.map(function(p,i){return {t:p[1],i:i}})),sel=null,got=0;
+  var g=document.createElement("div");g.className="row";g.style.alignItems="flex-start";
+  var A=document.createElement("div"),B=document.createElement("div");A.style.flex=B.style.flex="1 1 220px";
+  function mk(o,box,side){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o.t;b.onclick=function(){
+    if(b.disabled)return;
+    if(side==="L"){if(sel)sel.b.classList.remove("sel");sel={o:o,b:b};b.classList.add("sel");return}
+    if(!sel){msg(c,"اختر المصطلح أولًا.",false);return}
+    if(sel.o.i===o.i){sel.b.disabled=b.disabled=true;sel.b.classList.remove("sel");sel.b.classList.add("right");b.classList.add("right");score(1);got++;done++;prog();sel=null;msg(c,"أحسنت! +١٠ نقاط",true);if(got===l.pairs.length){star++;setTimeout(function(){document.getElementById("st").textContent="★".repeat(star);next()},700)}}
+    else{msg(c,"ليست هذه الإجابة، حاول مرة أخرى.",false)}
+  };box.appendChild(b)}
+  left.forEach(function(o){mk(o,A,"L")});right.forEach(function(o){mk(o,B,"R")});g.appendChild(A);g.appendChild(B);lv.appendChild(g)
+ }else{
+  var want=0,items=EEL.shuffle(l.items.map(function(t,i){return {t:t,i:i}})),row=document.createElement("div");
+  items.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o.t;b.onclick=function(){
+    if(b.disabled)return;
+    if(o.i===want){b.disabled=true;b.classList.add("right");b.textContent=ar(want+1)+". "+o.t;want++;score(1);done++;prog();msg(c,"صحيح! +١٠ نقاط",true);if(want===l.items.length){star++;setTimeout(function(){document.getElementById("st").textContent="★".repeat(star);next()},700)}}
+    else msg(c,"ليست هذه الطبقة التالية، فكّر في الأقرب إلى السطح.",false)
+  };row.appendChild(b)});lv.appendChild(row)
+ }
+}
+show()
+})();
+</script>
+</body>
+</html>

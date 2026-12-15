@@ -1,1 +1,31 @@
-<!doctype html><meta charset=utf-8><title>test</title><p dir=rtl>اختبار الربط</p>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرئيسية | مركز رصد الأرض</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="">الرئيسية</a></header>
+<main class="wrap">
+
+<h1>مركز رصد الأرض</h1>
+<p>درس العلوم للصف الخامس: بنية الأرض والزلازل والبراكين.</p>
+<div class="card"><h2>مهمتك</h2>
+<p>أنت متدرب جديد في مركز رصد الأرض. تصلك إشارات من باطن الأرض، وعليك أن تفهم ما يجري تحت قدميك. تبدأ من بوابة الهبوط، وهي اختبار قصير يحدد رتبتك، ثم يوجّهك إلى المسار المناسب لك.</p>
+<ol><li>اجتز بوابة الهبوط (٢٠ سؤالًا).</li><li>تابع مسارك: الأساسيات، أو الفاقد، أو الإثراء.</li><li>اجتز تقييم المسار.</li><li>اصعد إلى واجهة الهدف: استكشف نموذج الأرض بالواقع المعزز وصنّف أجزاءه.</li></ol>
+<a class="btn" href="diagnostic/">ابدأ بوابة الهبوط</a></div>
+<div class="card" id="saved" hidden><h3>نتيجتك المحفوظة على هذا الجهاز</h3><p id="sv"></p><a class="btn alt" id="go" href="#">تابع مسارك</a></div>
+<div class="card"><h3>الرتب والمسارات</h3>
+<table><tr><th>الدرجة</th><th>الرتبة</th><th>المسار</th></tr>
+<tr><td>أقل من ٢٥</td><td>متدرب</td><td><a href="path1/">المسار الأول: الأساسيات</a></td></tr>
+<tr><td>من ٢٥ إلى ٧٥</td><td>راصد</td><td><a href="path2/">المسار الثاني: الفاقد التعليمي</a></td></tr>
+<tr><td>أكثر من ٧٥</td><td>خبير</td><td><a href="path3/">المسار الثالث: الإثراء</a></td></tr></table></div>
+<p class="mini">لا يُطلب منك اسم، ولا تُرسل أي بيانات. نتيجتك تُحفظ على جهازك فقط.</p>
+
+</main>
+<script src="assets/js/engine.js"></script>
+<script>var s=EEL.saved();if(s){document.getElementById("saved").hidden=false;document.getElementById("sv").textContent="درجتك "+EEL.ar(s.score)+" من ١٠٠، ومسارك رقم "+EEL.ar(s.path);document.getElementById("go").href="path"+s.path+"/"}</script>
+</body>
+</html>
