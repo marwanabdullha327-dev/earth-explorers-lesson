@@ -20,26 +20,26 @@
  <a-circle rotation="-90 0 0" radius="40" color="#C9B48A"></a-circle>
  <!-- sea + town (station 2) -->
  <a-plane rotation="-90 0 0" position="20 0.02 -5" width="24" height="22" color="#1d6fa5" opacity=".9"></a-plane>
- <a-box id="t1" position="8.2 .5 -3.6" width=".9" height="1" depth=".9" color="#F4EBD9"></a-box>
- <a-box id="t2" position="8.4 .35 -5" width=".8" height=".7" depth=".8" color="#F4EBD9"></a-box>
- <a-box id="t3" position="8.1 .45 -6.4" width=".9" height=".9" depth=".9" color="#F4EBD9"></a-box>
+ <a-box id="t1" class="hs" position="8.2 .5 -3.6" width=".9" height="1" depth=".9" color="#F4EBD9"></a-box>
+ <a-box id="t2" class="hs" position="8.4 .35 -5" width=".8" height=".7" depth=".8" color="#F4EBD9"></a-box>
+ <a-box id="t3" class="hs" position="8.1 .45 -6.4" width=".9" height=".9" depth=".9" color="#F4EBD9"></a-box>
  <a-box id="wave" position="26 .6 -5" width=".6" height="1.2" depth="16" color="#7fd3ff" opacity=".8" visible="false"></a-box>
  <a-ring id="epi" position="26 .06 -5" rotation="-90 0 0" radius-inner=".6" radius-outer=".8" color="#FF5A4F" visible="false"></a-ring>
  <!-- building (station 3) -->
- <a-entity id="bld" position="-7 0 6"><a-box position="0 1 0" width="1.6" height="2" depth="1.6" color="#9fb3c8"></a-box><a-box position="0 2.2 0" width="1.9" height=".4" depth="1.9" color="#FF8A3D"></a-box></a-entity>
+ <a-entity id="bld" position="-7 0 6"><a-box class="hs" position="0 1 0" width="1.6" height="2" depth="1.6" color="#9fb3c8"></a-box><a-box position="0 2.2 0" width="1.9" height=".4" depth="1.9" color="#FF8A3D"></a-box></a-entity>
  <!-- volcano (station 5) -->
  <a-entity position="0 0 -16">
-  <a-cone id="vcone" radius-bottom="5" radius-top="1.1" height="6" position="0 3 0" color="#5A4231"></a-cone>
+  <a-cone id="vcone" class="hs" radius-bottom="5" radius-top="1.1" height="6" position="0 3 0" color="#5A4231"></a-cone>
   <a-cone id="vcrat" radius-bottom="1.1" radius-top=".4" height=".5" position="0 6.2 0" color="#2b1d14"></a-cone>
   <a-sphere id="vlava" radius=".6" position="0 7.2 0" color="#FF8A3D" animation="property:position;from:0 6.6 0;to:0 9.5 0;dur:2200;loop:true;dir:alternate;easing:easeInOutSine"></a-sphere>
   <a-sphere id="vsm" radius=".9" position="0 9 0" color="#777" opacity=".6" animation="property:position;from:0 7 0;to:0 12 0;dur:3000;loop:true"></a-sphere>
  </a-entity>
  <!-- harrat field (station 4) -->
- <a-entity id="harra" position="-12 0 -6" visible="false"></a-entity>
+ <a-circle id="hpad" class="hs" rotation="-90 0 0" position="8 .03 12" radius="4.6" color="#1b1411"></a-circle><a-entity id="harra" position="8 0 12" visible="false"></a-entity>
  <a-entity id="pads"></a-entity>
  <a-entity id="hss"></a-entity>
  <a-camera id="cam" position="0 1.6 0" look-controls="reverseMouseDrag:true"><a-cursor color="#FF8A3D" fuse="false" raycaster="objects:.hs"></a-cursor></a-camera>
-</a-scene></div>
+</a-scene><div id="lbls" style="position:absolute;left:6px;right:6px;top:6px;height:300px;pointer-events:none;overflow:hidden;border-radius:12px"></div></div>
 <div class="row" id="hsbar"></div>
 <div class="card" id="info"><h3>ابدأ من المحطة ١</h3><p>اضغط الكرة المرقمة في المشهد أو زر المحطة.</p></div>
 <div class="card"><b>المحطات المنجزة: <span id="cnt">٠</span> من ٥</b></div>
@@ -55,11 +55,11 @@ function $(id){return document.getElementById(id)}
 function el(tag,at,par){var e=document.createElement(tag);for(var k in at)e.setAttribute(k,at[k]);(par||sc).appendChild(e);return e}
 /* ---------- station data ---------- */
 var S=[
- {n:"قوة الزلزال",x:-6,z:-5,h:"تُقاس قوة الزلزال بالدرجات. كل زيادة بمقدار درجة واحدة تعني طاقة أكبر بنحو ٣٠ ضعفًا."},
- {n:"التسونامي",x:6,z:-4,h:"التسونامي أمواج ضخمة تنشأ عادةً عن زلزال في قاع المحيط."},
- {n:"أخطار الزلازل",x:-5,z:5,h:"لا يمكن منع الزلازل، لكن يمكن تقليل خسائرها."},
- {n:"حرّات الجزيرة العربية",x:-9,z:-1,h:"الحرّات مساحات واسعة من الصخور البركانية في الجزيرة العربية."},
- {n:"أنواع البراكين",x:0,z:-9,h:"البراكين ثلاثة أنواع: نشط وساكن وخامد."}
+ {n:"قوة الزلزال",x:-6,z:-5,y:2.6,h:"تُقاس قوة الزلزال بالدرجات. كل زيادة بمقدار درجة واحدة تعني طاقة أكبر بنحو ٣٠ ضعفًا."},
+ {n:"التسونامي",x:8.3,z:-5,y:2.4,h:"التسونامي أمواج ضخمة تنشأ عادةً عن زلزال في قاع المحيط."},
+ {n:"أخطار الزلازل",x:-7,z:6,y:3.6,h:"لا يمكن منع الزلازل، لكن يمكن تقليل خسائرها."},
+ {n:"حرّات الجزيرة العربية",x:8,z:12,y:2.6,h:"الحرّات مساحات واسعة من الصخور البركانية في الجزيرة العربية."},
+ {n:"أنواع البراكين",x:0,z:-16,y:11,h:"البراكين ثلاثة أنواع: نشط وساكن وخامد."}
 ];
 /* ---------- helpers ---------- */
 function turn(i){
@@ -79,7 +79,7 @@ function finish(i){
  if(i+1<5)unlock(i+1);
  if(c===5)$("fin").hidden=false
 }
-function unlock(i){hsEl[i].setAttribute("visible","true");btnEl[i].disabled=false}
+function unlock(i){unlocked=Math.max(unlocked,i);hsEl[i].setAttribute("visible","true");btnEl[i].disabled=false}
 /* ---------- tasks ---------- */
 var T=[
 function(b){ /* 1 magnitude */
@@ -112,7 +112,7 @@ function(b){ /* 4 harrat */
  b.insertAdjacentHTML("beforeend",'<p>اضغط الزر لتكشف الحرّة على الأرض، ثم أجب.</p><div class="row"><button class="btn" id="hv" type="button">اكشف الحرّة</button></div>');
  var asked=false;
  $("hv").onclick=function(){var h=$("harra");if(!h.children.length){for(var i=0;i<14;i++){var r=.5+Math.random()*.9;el("a-cone",{position:(Math.random()*7-3.5)+" "+(r/2)+" "+(Math.random()*7-3.5),"radius-bottom":r,"radius-top":".1",height:r,color:i%3?"#241b17":"#3a2a22"},h)}
-  el("a-circle",{rotation:"-90 0 0",position:"0 .03 0",radius:"4.6",color:"#1b1411"},h)}
+  0}
   h.setAttribute("visible","true");turn(3);
   if(!asked){asked=true;mcq(b,"ماذا تدل عليه الحرّات في الجزيرة العربية؟",["أن براكين ثارت هناك في الماضي","أنها مناطق بحرية","أنها جبال جليدية","أنها غابات كثيفة"],0,function(){finish(3)})}}
 },
@@ -126,14 +126,34 @@ function(b){ /* 5 volcano types */
 }
 ];
 /* ---------- build ---------- */
+var OBJ={t1:1,t2:1,t3:1,hpad:3,vcone:4};
+Object.keys(OBJ).forEach(function(id){$(id).addEventListener("click",function(){open(OBJ[id])})});
+$("bld").querySelector(".hs").addEventListener("click",function(){open(2)});
+
 S.forEach(function(s,i){
- el("a-cylinder",{position:s.x+" .03 "+s.z,radius:"1.3",height:".06",color:"#12263F",opacity:".8"});
- var e=el("a-sphere",{class:"hs",position:s.x+" 2.6 "+s.z,radius:".5",color:"#FF8A3D",visible:i===0?"true":"false",animation:"property:position;from:"+s.x+" 2.4 "+s.z+";to:"+s.x+" 2.9 "+s.z+";dur:1200;loop:true;dir:alternate;easing:easeInOutSine"});
+  var e=el("a-sphere",{class:"hs",position:s.x+" "+s.y+" "+s.z,radius:".5",color:"#FF8A3D",visible:i===0?"true":"false",animation:"property:position;from:"+s.x+" "+(s.y-.2)+" "+s.z+";to:"+s.x+" "+(s.y+.3)+" "+s.z+";dur:1200;loop:true;dir:alternate;easing:easeInOutSine"});
  hsEl.push(e);
  var b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=A(i+1)+". "+s.n;b.disabled=i!==0;b.onclick=function(){open(i)};bar.appendChild(b);btnEl.push(b);
  e.addEventListener("click",function(){open(i)})
 });
+var lab=[],L=$("lbls");
+S.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="lab";b.style.pointerEvents="auto";b.onclick=function(){open(i)};L.appendChild(b);lab.push(b)});
+function paint(){
+ var cam=$("cam").getObject3D("camera");if(!cam){return}
+ var T=AFRAME.THREE,W=L.clientWidth,Hh=L.clientHeight;cam.updateMatrixWorld();
+ S.forEach(function(s,i){
+  var p=new T.Vector3(s.x,s.y+.9,s.z),c=p.clone().applyMatrix4(cam.matrixWorldInverse),b=lab[i],arrow="",x,y;
+  if(c.z>0){x=c.x>0?1:-1;y=0;arrow=c.x>0?"▶":"◀"}
+  else{p.project(cam);x=p.x;y=p.y;if(Math.abs(x)>.88){arrow=x>0?"▶":"◀";x=x>0?.88:-.88}if(y>.9)y=.9;if(y<-.9)y=-.9}
+  var hw=b.offsetWidth/2+4,px=(x+1)/2*W;px=Math.max(hw,Math.min(W-hw,px));b.style.left=px+"px";b.style.top=((1-y)/2*Hh)+"px";
+  b.className="lab"+(done[i]?" ok":i>unlocked?" lock":"");
+  b.textContent=A(i+1)+". "+s.n+(arrow?" "+arrow:"")
+ });
+ requestAnimationFrame(paint)
+}
+sc.addEventListener("loaded",function(){paint();setTimeout(function(){turn(0)},300)});
 function open(i){
+ if(i>unlocked){info.innerHTML="<h3>المحطة مقفلة</h3><p>أنجز المحطة "+A(i)+" أولًا.</p>";return}
  turn(i);var s=S[i];info.innerHTML="<h3>المحطة "+A(i+1)+": "+s.n+"</h3><p>"+s.h+"</p>";
  var box=document.createElement("div");info.appendChild(box);if(done[i]){box.innerHTML='<p class="fb ok">أنجزت هذه المحطة.</p>';return}
  T[i](box)
