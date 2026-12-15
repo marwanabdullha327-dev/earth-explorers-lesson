@@ -14,7 +14,7 @@ window.initDnd=function(o){
   function unplace(chip){var v=chip.dataset.v;delete placed[v];root.querySelector(".pool").appendChild(chip);if(o.onChange)o.onChange(placed)}
   root.addEventListener("click",function(e){
     var chip=e.target.closest(".chip"),bin=e.target.closest(".bin");
-    if(chip&&chip.parentNode.classList.contains("slot")){unplace(chip);return}
+    if(chip&&chip.parentNode.classList.contains("slot")){if(sel&&bin){place(sel,bin);return}unplace(chip);return}
     if(chip){clear();sel=chip;chip.classList.add("pick");return}
     if(bin&&sel)place(sel,bin)
   });
