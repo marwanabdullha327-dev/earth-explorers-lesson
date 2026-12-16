@@ -43,16 +43,16 @@ input[type=range]{accent-color:var(--orange);height:32px}
 <p>المهارات التي تحتاج إلى دعم: تغيّرات حالة المادة، والفرق بين التغير الفيزيائي والتغير الكيميائي، والفلزات واللافلزات، ودوران الأرض وتعاقب الليل والنهار.</p>
 <p class="mini">الاستراتيجية: الاستقصاء الموجَّه. تجرّب، وتلاحظ، وتستنتج.</p></div>
 
-<div class="card sim"><h2>🧪 المحاكاة ١: تغير فيزيائي أم كيميائي؟</h2>
+<div class="card sim"><h2>🧪 المحاكاة ١: ماذا يحدث على سطح الأرض؟ تغير فيزيائي أم كيميائي؟</h2>
 <p>اضغط أي مثال لتشاهد تجربته في «لوحة الملاحظة»، ثم اسأل نفسك: هل تكوّنت مادة جديدة؟ بعدها اسحبه إلى الصندوق المناسب. وفي الجوال اضغط المثال ثم اضغط الصندوق.</p>
-<div id="dndA"><div class="pool row" style="margin:10px 0"><span class="chip" data-v="phy"><i>✂️</i>قص ورقة بالمقص</span><span class="chip" data-v="chem"><i>🔩</i>صدأ مسمار حديد</span><span class="chip" data-v="phy"><i>🧊</i>انصهار مكعب ثلج</span><span class="chip" data-v="chem"><i>🪵</i>إحراق قطعة خشب</span><span class="chip" data-v="phy"><i>💧</i>تبخر الماء</span><span class="chip" data-v="chem"><i>🍎</i>تعفّن تفاحة</span></div>
+<div id="dndA"><div class="pool row" style="margin:10px 0"><span class="chip" data-v="phy"><i>🪨</i>تكسّر صخرة كبيرة إلى حصى</span><span class="chip" data-v="chem"><i>🔩</i>صدأ حديد في التربة الرطبة</span><span class="chip" data-v="phy"><i>🌋</i>تصلّب صخر منصهر عند برودته</span><span class="chip" data-v="chem"><i>⚫</i>احتراق الفحم</span><span class="chip" data-v="phy"><i>🌊</i>تبخر ماء البحر</span><span class="chip" data-v="chem"><i>🍂</i>تعفّن أوراق الشجر المتساقطة</span></div>
 <div class="obs" id="obs" aria-live="polite"><div class="obs-h">🔬 لوحة الملاحظة</div><div class="obs-b" id="obsb"><span class="mini">اضغط أحد الأمثلة لتبدأ التجربة.</span></div></div>
 <div class="bins"><div class="bin phy" data-k="phy" data-name="تغير فيزيائي"><h3>🔷 تغير فيزيائي</h3><p class="mini">الشكل أو الحالة فقط يتغير</p><div class="slot"></div></div><div class="bin chem" data-k="chem" data-name="تغير كيميائي"><h3>⚗️ تغير كيميائي</h3><p class="mini">تتكوّن مادة جديدة</p><div class="slot"></div></div></div>
 <div class="meter"><i id="mA"></i></div><p class="mini" id="cntA">وضعت ٠ من ٦ أمثلة.</p>
 <p class="row"><button class="btn" id="chkA" type="button">تحقق</button></p><div class="fb" id="fbA" aria-live="polite" hidden></div></div></div>
 
 <div class="card sim"><h2>🌍 المحاكاة ٢: دوران الأرض والليل والنهار</h2>
-<p>الشمس على اليمين تضيء نصف الأرض دائمًا. حرّك المنزلق أو اضغط «شغّل الدوران»، وراقب المكان A والساعة المحلية عنده. اجعل المكان A في الليل ثم اضغط تحقق.</p>
+<p>يراقب مركز رصد الأرض كوكبنا من الأعلى. الشمس على اليمين تضيء نصف الأرض دائمًا. حرّك المنزلق أو اضغط «شغّل الدوران»، وراقب المكان A والساعة المحلية عنده. اجعل المكان A في الليل ثم اضغط تحقق.</p>
 <svg id="earth" viewBox="0 0 420 270" style="direction:ltr;width:100%;border-radius:14px" role="img" aria-label="مخطط للأرض من الأعلى: الشمس على اليمين تضيء نصفها الأيمن، والمكان A نقطة على سطح الأرض تتحرك مع دورانها">
 <defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient><radialGradient id="seaG" cx=".6" cy=".4"><stop offset="0" stop-color="#4aa8e8"/><stop offset="1" stop-color="#1b4f8f"/></radialGradient><clipPath id="clipE"><circle cx="170" cy="135" r="96"/></clipPath><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFC857"/></marker></defs>
 <rect width="420" height="270" fill="#070f1d"/><g id="stars"></g>
@@ -73,8 +73,8 @@ input[type=range]{accent-color:var(--orange);height:32px}
 <p class="row"><button class="btn alt" id="play" type="button">▶ شغّل الدوران</button><span id="state" class="mini" aria-live="polite">المكان A الآن في النهار.</span></p>
 <p class="row"><button class="btn" id="chkB" type="button">تحقق</button></p><div class="fb" id="fbB" aria-live="polite" hidden></div></div>
 
-<div class="card sim"><h2>🔥 المحاكاة ٣: ماذا يحدث للماء عند التسخين والتبريد؟</h2>
-<p>حرّك المنزلق لتغيّر درجة الحرارة، وانظر داخل الكأس بعدسة مكبّرة ترى فيها جزيئات الماء. ثم أنجز التحدي: اجعل الماء <b>صلبًا</b> ثم <b>سائلًا</b> ثم <b>غازًا</b> واضغط تحقق.</p>
+<div class="card sim"><h2>🏔️ المحاكاة ٣: ماذا يحدث لجليد قمة الجبل عند ارتفاع الحرارة؟</h2>
+<p>وضعنا قطعة جليد من قمة جبل في كأس. حرّك المنزلق لتغيّر درجة الحرارة، وانظر داخل الكأس بعدسة مكبّرة ترى فيها جزيئات الماء. ثم أنجز التحدي: اجعل الماء <b>صلبًا</b> ثم <b>سائلًا</b> ثم <b>غازًا</b> واضغط تحقق.</p>
 <svg id="mol" viewBox="0 0 420 270" style="direction:ltr;width:100%;border-radius:14px" role="img" aria-label="كأس فيها جزيئات ماء تتحرك أسرع كلما ارتفعت الحرارة، ومخطط يبيّن الانصهار عند صفر والتبخر عند مئة درجة">
 <rect width="420" height="270" fill="#0b1830"/>
 <path d="M60 40 L60 215 Q60 232 78 232 L262 232 Q280 232 280 215 L280 40" fill="rgba(160,210,255,.08)" stroke="#bcd3f5" stroke-width="3"/>
@@ -107,7 +107,7 @@ var ar=EEL.ar,okA=false,okB=false,okC=false;function fin(){if(okA&&okB&&okC)docu
 function $(i){return document.getElementById(i)}
 /* ---------- المحاكاة ١ ---------- */
 var d=initDnd({root:"#dndA"});
-var OB={"✂️":["📄","📄 📄","تظهر قطعتان من الورق، والورق ما زال ورقًا."],"🔩":["🔩","🟤","تظهر على سطح المسمار طبقة بنية هشة ويفقد لمعانه."],"🧊":["🧊","💧","يتحول الجليد الصلب إلى ماء سائل، ولو جمّدناه عاد جليدًا كما كان."],"🪵":["🪵","🔥 ⬛ 🌫️","يشتعل الخشب ويظهر لهب ودخان ويبقى رماد أسود، ولا يعود خشبًا."],"💧":["💧","☁️","يصبح الماء بخارًا في الهواء، ولو بردناه عاد ماءً."],"🍎":["🍎","🟫🤢","يتغير لون التفاحة ورائحتها وتصبح طرية بنية، ولا تعود طازجة أبدًا."]};
+var OB={"🪨":["🪨","🪨 🪨 🪨","تتحول الصخرة الكبيرة إلى حصى صغيرة، وكل قطعة منها ما زالت صخرًا."],"🔩":["🔩","🟤","يغطي سطح الحديد في التربة الرطبة طبقة بنية هشة ويفقد لمعانه."],"🌋":["🔥🪨","🪨","يبرد الصخر المنصهر فيعود صلبًا، ولو سخّنّاه من جديد انصهر مرة أخرى."],"⚫":["⚫","🔥 ⬜🌫️","يشتعل الفحم ويصدر حرارة ودخانًا ويبقى رماد، ولا يعود فحمًا."],"🌊":["🌊","☁️","يتبخر ماء البحر بالحرارة فيصعد بخارًا، ولو بردناه عاد ماءً."],"🍂":["🍂","🟫","تتغير ألوان الأوراق المتساقطة وتصبح طرية بنية ذات رائحة مختلفة، ولا تعود كما كانت."]};
 $("dndA").addEventListener("click",function(e){var c=e.target.closest(".pool .chip");if(!c)return;var o=OB[c.querySelector("i").textContent];if(!o)return;
  $("obsb").innerHTML='<div class="obs-s"><span>'+o[0]+'</span><span class="arrow">◀</span><span class="aft">'+o[1]+'</span></div><p class="obs-t">'+o[2]+'</p><p class="obs-q">❓ هل تكوّنت مادة جديدة؟ وهل يسهل إرجاعها كما كانت؟</p>'});
 var slots=document.querySelectorAll("#dndA .slot");
@@ -117,7 +117,7 @@ $("chkA").onclick=function(){
  var f=$("fbA");f.hidden=false;var chips=document.querySelectorAll("#dndA .bin .chip");
  if(chips.length<6){f.className="fb no";f.textContent="ضع الأمثلة الستة كلها أولًا.";return}
  var bad=0;document.querySelectorAll("#dndA .bin").forEach(function(b){b.querySelectorAll(".chip").forEach(function(c){if(c.dataset.v!==b.dataset.k)bad++})});
- if(!bad){okA=true;document.querySelector("#dndA .bins").classList.add("win");f.className="fb ok";f.textContent="ممتاز! الصدأ والإحراق والتعفّن تكوّن مواد جديدة، أما القص والانصهار والتبخر فتغيّر الشكل أو الحالة فقط.";fin()}
+ if(!bad){okA=true;document.querySelector("#dndA .bins").classList.add("win");f.className="fb ok";f.textContent="ممتاز! الصدأ والاحتراق والتعفّن تكوّن مواد جديدة، أما تكسّر الصخر وتصلّبه وتبخر ماء البحر فتغيّر الشكل أو الحالة فقط.";fin()}
  else{f.className="fb no";f.textContent="هناك "+bad+" مثال في صندوق غير مناسب. اسأل نفسك: هل تكوّنت مادة جديدة؟"}
 };
 /* ---------- المحاكاة ٢ ---------- */
