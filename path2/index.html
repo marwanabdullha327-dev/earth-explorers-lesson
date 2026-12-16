@@ -13,31 +13,30 @@
 <span class="badge">المسار الثاني: الراصد</span>
 <h1>مختبر المحاكاة</h1>
 <div class="card"><h3>ما الذي ستتعلمه؟</h3>
-<p>المهارات التي تحتاج إلى دعم: حركة الصفائح، والزلزال والصدع، والبؤرة والمركز السطحي، وأجزاء البركان.</p>
+<p>المهارات التي تحتاج إلى دعم: تغيّرات حالة المادة، والفرق بين التغير الفيزيائي والتغير الكيميائي، ودوران الأرض وتعاقب الليل والنهار.</p>
 <p class="mini">الاستراتيجية: الاستقصاء الموجَّه. تجرّب، وتلاحظ، وتستنتج.</p></div>
 
-<div class="card"><h2>المحاكاة ١: طبقات الأرض</h2>
-<p>اسحب كل اسم إلى رقم الحلقة المناسبة في الرسم. وفي الجوال اضغط الاسم ثم اضغط الحلقة.</p>
-<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="مقطع في الأرض بأربع حلقات مرقمة من ١ إلى ٤ من الخارج إلى الداخل" style="display:block;margin:auto;max-width:100%">
-<circle cx="110" cy="110" r="104" fill="#8B5A2B"/><circle cx="110" cy="110" r="94" fill="#E8553D"/><circle cx="110" cy="110" r="58" fill="#FFB347"/><circle cx="110" cy="110" r="28" fill="#FFE08A"/>
-<g font-family="Tajawal" font-weight="700" font-size="14" text-anchor="middle" fill="#0E1B2C"><text x="110" y="15">١</text><text x="110" y="42">٢</text><text x="110" y="82">٣</text><text x="110" y="116">٤</text></g></svg>
-<div id="dndA"><div class="pool row" style="margin:10px 0"><span class="chip" data-v="الوشاح">الوشاح</span><span class="chip" data-v="اللب الداخلي">اللب الداخلي</span><span class="chip" data-v="القشرة الأرضية">القشرة الأرضية</span><span class="chip" data-v="اللب الخارجي">اللب الخارجي</span></div>
-<div class="bins"><div class="bin" data-k="القشرة الأرضية" data-name="الحلقة ١"><h3>الحلقة ١</h3><div class="slot"></div></div><div class="bin" data-k="الوشاح" data-name="الحلقة ٢"><h3>الحلقة ٢</h3><div class="slot"></div></div><div class="bin" data-k="اللب الخارجي" data-name="الحلقة ٣"><h3>الحلقة ٣</h3><div class="slot"></div></div><div class="bin" data-k="اللب الداخلي" data-name="الحلقة ٤"><h3>الحلقة ٤</h3><div class="slot"></div></div></div></div>
-<p class="row"><button class="btn" id="chkA" type="button">تحقق</button></p><div class="fb" id="fbA" aria-live="polite" hidden></div></div>
+<div class="card"><h2>المحاكاة ١: تغير فيزيائي أم كيميائي؟</h2>
+<p>اسحب كل مثال إلى الصندوق المناسب. وفي الجوال اضغط المثال ثم اضغط الصندوق. التلميح: في التغير الكيميائي تتكوّن مادة جديدة.</p>
+<div id="dndA"><div class="pool row" style="margin:10px 0"><span class="chip" data-v="phy">قص ورقة بالمقص</span><span class="chip" data-v="chem">صدأ مسمار حديد</span><span class="chip" data-v="phy">انصهار مكعب ثلج</span><span class="chip" data-v="chem">إحراق قطعة خشب</span><span class="chip" data-v="phy">تبخر الماء</span><span class="chip" data-v="chem">تعفّن تفاحة</span></div>
+<div class="bins"><div class="bin" data-k="phy" data-name="تغير فيزيائي"><h3>تغير فيزيائي</h3><div class="slot"></div></div><div class="bin" data-k="chem" data-name="تغير كيميائي"><h3>تغير كيميائي</h3><div class="slot"></div></div></div>
+<p class="row"><button class="btn" id="chkA" type="button">تحقق</button></p><div class="fb" id="fbA" aria-live="polite" hidden></div></div></div>
 
-<div class="card"><h2>المحاكاة ٢: حدّد المركز السطحي</h2>
-<p>سجّلت ثلاث محطات رصد زلزالًا. الدائرة حول كل محطة نصف قطرها بُعد الزلزال عنها. اسحب المؤشر البرتقالي إلى نقطة تقاطع الدوائر الثلاث ثم اضغط تحقق.</p>
-<svg id="map" viewBox="0 0 400 260" style="width:100%;background:#0C1A2C;border-radius:12px;touch-action:none" role="img" aria-label="خريطة فيها ثلاث محطات رصد ودوائر متقاطعة ومؤشر قابل للسحب"></svg>
-<p class="row"><button class="btn" id="chkB" type="button">تحقق</button><button class="btn alt" id="newB" type="button">حالة جديدة</button></p><div class="fb" id="fbB" aria-live="polite" hidden></div></div>
+<div class="card"><h2>المحاكاة ٢: دوران الأرض والليل والنهار</h2>
+<p>الشمس على اليمين تضيء نصف الأرض. حرّك المنزلق لتدوير الأرض، ولاحظ المكان A. اجعل المكان A في الليل ثم اضغط تحقق.</p>
+<svg id="earth" viewBox="0 0 400 240" style="width:100%;background:#0C1A2C;border-radius:12px" role="img" aria-label="أرض يضيء الشمس نصفها الأيمن، وعليها نقطة A تتحرك مع الدوران"><circle cx="350" cy="120" r="42" fill="#FFC857"/><circle cx="170" cy="120" r="90" fill="#1b2d52"/><path d="M170 30 A90 90 0 0 1 170 210 Z" fill="#5CB8FF"/><circle cx="170" cy="120" r="90" fill="none" stroke="#9fb7e0" stroke-width="2"/><g id="pa"><circle r="11" fill="#FF8A3D"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text></g><text x="350" y="190" text-anchor="middle" fill="#FFC857" font-size="14">الشمس</text><text x="170" y="232" text-anchor="middle" fill="#E9EDFF" font-size="14">الأرض</text></svg>
+<p><label for="rot">دوّر الأرض: </label><input id="rot" type="range" min="0" max="360" value="0" style="width:100%"></p>
+<p id="state" class="mini" aria-live="polite">المكان A الآن في النهار.</p>
+<p class="row"><button class="btn" id="chkB" type="button">تحقق</button></p><div class="fb" id="fbB" aria-live="polite" hidden></div></div>
 
 <div class="card" id="fin" hidden><h2>أنجزت المحاكاتين</h2><a class="btn" href="assess.html">اذهب إلى تقييم المسار</a></div>
 
 <!--IFACE-->
 <div class="card"><h2>المهارات والمعارف التي يعالجها المسار</h2><table><tr><th>الرمز</th><th>المهارة أو المعرفة</th></tr><tr><td>2.1</td><td>تغيرات حالة المادة بالحرارة</td></tr><tr><td>2.2</td><td>التغير الفيزيائي والتغير الكيميائي</td></tr><tr><td>3.1</td><td>الأرض والشمس والقمر</td></tr><tr><td>4.2</td><td>قراءة الصور والمخططات</td></tr></table></div>
-<div class="card"><h2>بطاقات مراجعة سريعة قبل التقييم</h2><table><tr><th>المهارة</th><th>فكرة المراجعة</th></tr><tr><td>2.1 تغيرات حالة المادة</td><td>اكتساب الحرارة ينقل المادة من الصلب إلى السائل (انصهار) ثم إلى الغاز (تبخر)، وفقدان الحرارة يعيدها (تكاثف وتجمد). نفكر: ماذا يحدث لقطعة شمع عند تسخينها ثم تبريدها؟</td></tr><tr><td>2.2 التغير الفيزيائي والكيميائي</td><td>في التغير الفيزيائي يتغير الشكل أو الحالة دون مادة جديدة، وفي التغير الكيميائي تتكوّن مادة جديدة. نفكر: أيهما الصهر؟ وأيهما الصدأ؟</td></tr><tr><td>3.1 الأرض والشمس والقمر</td><td>الأرض تدور حول محورها دورة كل 24 ساعة فيتعاقب الليل والنهار، وتدور حول الشمس، والقمر يدور حول الأرض.</td></tr></table></div><div class="card"><h2>الاستراتيجية وخطوات النشاط</h2><p><b>الاستراتيجية:</b> الاستقصاء الموجَّه</p><ol><li>يقرأ التلميذ التعليمات ويفتح الواقع المعزز ثم مختبر المحاكاة.</li><li>يجرّب ويلاحظ حركة الصفائح والصدع والبؤرة.</li><li>المحاكاة ١: يضع أسماء الطبقات في حلقاتها.</li><li>المحاكاة ٢: يحدّد المركز السطحي من تقاطع دوائر ثلاث محطات.</li><li>يستنتج العلاقة بين البؤرة والمركز السطحي.</li><li>يجتاز تقييم المسار ثم ينتقل إلى واجهة الهدف.</li></ol></div>
+<div class="card"><h2>بطاقات مراجعة سريعة قبل التقييم</h2><table><tr><th>المهارة</th><th>فكرة المراجعة</th></tr><tr><td>2.1 تغيرات حالة المادة</td><td>اكتساب الحرارة ينقل المادة من الصلب إلى السائل (انصهار) ثم إلى الغاز (تبخر)، وفقدان الحرارة يعيدها (تكاثف وتجمد). نفكر: ماذا يحدث لقطعة شمع عند تسخينها ثم تبريدها؟</td></tr><tr><td>2.2 التغير الفيزيائي والكيميائي</td><td>في التغير الفيزيائي يتغير الشكل أو الحالة دون مادة جديدة، وفي التغير الكيميائي تتكوّن مادة جديدة. نفكر: أيهما الصهر؟ وأيهما الصدأ؟</td></tr><tr><td>3.1 الأرض والشمس والقمر</td><td>الأرض تدور حول محورها دورة كل 24 ساعة فيتعاقب الليل والنهار، وتدور حول الشمس، والقمر يدور حول الأرض.</td></tr></table></div><div class="card"><h2>الاستراتيجية وخطوات النشاط</h2><p><b>الاستراتيجية:</b> الاستقصاء الموجَّه</p><ol><li>يقرأ التلميذ التعليمات ويفتح مختبر المحاكاة.</li><li>المحاكاة ١: يصنّف ستة أمثلة إلى تغير فيزيائي أو كيميائي بالسحب والإفلات.</li><li>المحاكاة ٢: يدوّر الأرض بالمنزلق ويلاحظ متى يصبح المكان A في الليل.</li><li>يستنتج أن تكوّن مادة جديدة هو ما يميّز التغير الكيميائي، وأن دوران الأرض يسبّب تعاقب الليل والنهار.</li><li>يجتاز تقييم المسار ثم ينتقل إلى واجهة الهدف.</li></ol></div>
 <div class="card"><h2>دور المعلم ودور التلميذ</h2><table><tr><th>دور المعلم</th><th>دور التلميذ</th></tr><tr><td><ul><li>يوجّه التلاميذ بأسئلة تقود الاستقصاء.</li><li>يتنقل بين التلاميذ ويلاحظ تجاربهم.</li><li>يطلب تفسير النتائج دون إعطاء الإجابة مباشرة.</li></ul></td><td><ul><li>يجرّب ويلاحظ ويسجّل ما يراه.</li><li>يستنتج القاعدة بنفسه.</li><li>يفسّر استنتاجه لزملائه.</li></ul></td></tr></table></div>
-<div class="card"><h2>التقنية الغامرة</h2><p>واقع معزز (AR) بمجسمات الزلزال والبركان على المكتب، مع محاكاة تفاعلية بالسحب والإفلات</p><p><a href="../ar/">افتح الواقع المعزز</a> | <a href="./">افتح المحاكاة</a></p></div>
-<div class="card"><h2>تحليل النشاط وفق نموذج TPACK</h2><table><tr><th>العنصر</th><th>تحليل النشاط</th></tr><tr><td>التقنية (T)</td><td>واقع معزز (AR) بمجسمات على المكتب، ومحاكاة تفاعلية تعمل من المتصفح.</td></tr><tr><td>طريقة التدريس (P)</td><td>الاستقصاء الموجَّه: يجرّب التلميذ ويلاحظ ويستنتج.</td></tr><tr><td>المحتوى (C)</td><td>حركة الصفائح، الزلزال والصدع، البؤرة والمركز السطحي، الموجات الزلزالية، أجزاء البركان.</td></tr><tr><td>التقنية والتدريس (TPK)</td><td>التجريب الفوري يتيح تعديل الفرضية والتحقق منها.</td></tr><tr><td>التقنية والمحتوى (TCK)</td><td>تحديد المركز السطحي من تقاطع الدوائر يصعب بدون تمثيل بصري تفاعلي.</td></tr><tr><td>التدريس والمحتوى (PCK)</td><td>الأسئلة الموجِّهة تنقل التلميذ من الملاحظة إلى الاستنتاج في الزلازل.</td></tr><tr><td>التكامل (TPACK)</td><td>نشاط استقصائي يعالج الفاقد في الزلازل والبراكين بالتجريب.</td></tr></table></div>
+<div class="card"><h2>التقنية الغامرة</h2><p>محاكاة تفاعلية بالسحب والإفلات وبمنزلق دوران الأرض</p><p><a href="./">افتح المحاكاة</a></p></div>
+<div class="card"><h2>تحليل النشاط وفق نموذج TPACK</h2><table><tr><th>العنصر</th><th>تحليل النشاط</th></tr><tr><td>التقنية (T)</td><td>محاكاة تفاعلية تعمل من المتصفح على الحاسوب والجوال.</td></tr><tr><td>طريقة التدريس (P)</td><td>الاستقصاء الموجَّه: يجرّب التلميذ ويلاحظ ويستنتج.</td></tr><tr><td>المحتوى (C)</td><td>التغير الفيزيائي والكيميائي، ودوران الأرض وتعاقب الليل والنهار.</td></tr><tr><td>التقنية والتدريس (TPK)</td><td>التجريب الفوري يتيح تعديل الفرضية والتحقق منها.</td></tr><tr><td>التقنية والمحتوى (TCK)</td><td>دوران الأرض يصعب تخيّله دون تمثيل بصري تفاعلي.</td></tr><tr><td>التدريس والمحتوى (PCK)</td><td>الأسئلة الموجِّهة تنقل التلميذ من الملاحظة إلى الاستنتاج.</td></tr><tr><td>التكامل (TPACK)</td><td>نشاط استقصائي يعالج الفاقد في تغيّرات المادة والأرض والشمس بالتجريب.</td></tr></table></div>
 <div class="card"><h2>التقييم والتنقل</h2><p>بعد التقييم ينتقل التلميذ إلى واجهة الهدف التعليمي.</p><div class="row"><a class="btn" href="assess.html">تقييم المسار</a></div><div class="row"><a class="btn alt" href="../diagnostic/">الاختبار التشخيصي</a><a class="btn alt" href="../path1/">المسار الأول</a><a class="btn alt" href="../path2/">المسار الثاني</a><a class="btn alt" href="../path3/">المسار الثالث</a><a class="btn" href="../goal/">واجهة الهدف التعليمي</a></div></div>
 <!--/IFACE-->
 </main>
@@ -47,33 +46,23 @@
 var okA=false,okB=false;function fin(){if(okA&&okB)document.getElementById("fin").hidden=false}
 var d=initDnd({root:"#dndA"});
 document.getElementById("chkA").onclick=function(){
- var p=d.placed(),n=Object.keys(p).length,f=document.getElementById("fbA");f.hidden=false;
- if(n<4){f.className="fb no";f.textContent="ضع الأسماء الأربعة أولًا.";return}
- var bad=[];document.querySelectorAll("#dndA .bin").forEach(function(b){var c=b.querySelector(".chip");if(!c||c.dataset.v!==b.dataset.k)bad.push(b.dataset.name)});
- if(!bad.length){okA=true;f.className="fb ok";f.textContent="ممتاز! القشرة فالوشاح فاللب الخارجي السائل فاللب الداخلي الصلب.";fin()}
- else{f.className="fb no";f.textContent="راجع: "+bad.join("، ")+". تذكّر أن الترتيب من السطح إلى المركز."}
+ var f=document.getElementById("fbA");f.hidden=false;var chips=document.querySelectorAll("#dndA .bin .chip");
+ if(chips.length<6){f.className="fb no";f.textContent="ضع الأمثلة الستة كلها أولًا.";return}
+ var bad=0;document.querySelectorAll("#dndA .bin").forEach(function(b){b.querySelectorAll(".chip").forEach(function(c){if(c.dataset.v!==b.dataset.k)bad++})});
+ if(!bad){okA=true;f.className="fb ok";f.textContent="ممتاز! الصدأ والإحراق والتعفّن تكوّن مواد جديدة، أما القص والانصهار والتبخر فتغيّر الشكل أو الحالة فقط.";fin()}
+ else{f.className="fb no";f.textContent="هناك "+bad+" مثال في صندوق غير مناسب. اسأل نفسك: هل تكوّنت مادة جديدة؟"}
 };
-var NS="http://www.w3.org/2000/svg",map=document.getElementById("map"),E,S,M={x:200,y:130};
-function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
-function rnd(a,b){return a+Math.random()*(b-a)}
-function setup(){
- map.innerHTML="";E={x:rnd(120,280),y:rnd(80,180)};S=[{x:rnd(30,110),y:rnd(30,90)},{x:rnd(290,370),y:rnd(30,100)},{x:rnd(140,260),y:rnd(200,240)}];
- S.forEach(function(s,i){var r=Math.hypot(s.x-E.x,s.y-E.y);map.appendChild(mk("circle",{cx:s.x,cy:s.y,r:r,fill:"rgba(47,184,176,.08)",stroke:"#2FB8B0","stroke-width":1.6}));map.appendChild(mk("circle",{cx:s.x,cy:s.y,r:6,fill:"#F4EBD9"}));var t=mk("text",{x:s.x+9,y:s.y-8,fill:"#F4EBD9","font-size":13,"font-family":"Tajawal"});t.textContent="المحطة "+EEL.ar(i+1);map.appendChild(t)});
- M={x:200,y:130};var g=mk("g",{id:"mk",style:"cursor:grab"});g.appendChild(mk("circle",{r:16,fill:"rgba(255,138,61,.25)"}));g.appendChild(mk("path",{d:"M-12 0H12M0 -12V12",stroke:"#FF8A3D","stroke-width":3}));g.appendChild(mk("circle",{r:4,fill:"#FF8A3D"}));g.setAttribute("transform","translate(200 130)");map.appendChild(g);
- var drag=false;
- function pos(e){var r=map.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*400,y:(e.clientY-r.top)/r.height*260}}
- g.addEventListener("pointerdown",function(e){drag=true;g.setPointerCapture(e.pointerId);e.preventDefault()});
- g.addEventListener("pointermove",function(e){if(!drag)return;var p=pos(e);M.x=Math.max(0,Math.min(400,p.x));M.y=Math.max(0,Math.min(260,p.y));g.setAttribute("transform","translate("+M.x+" "+M.y+")")});
- g.addEventListener("pointerup",function(){drag=false});
- var f=document.getElementById("fbB");f.hidden=true
-}
+var r=document.getElementById("rot"),pa=document.getElementById("pa"),st=document.getElementById("state");
+function upd(){var a=r.value*Math.PI/180,x=170+90*Math.cos(a)*0.0+0,cx=170+90*Math.cos(a),cy=120-90*Math.sin(a)*0.0;
+ // مكان A على دائرة خط الاستواء المُسقطة: x=170+90*cos(a)
+ pa.setAttribute("transform","translate("+(170+78*Math.cos(a))+" "+(120)+")");
+ var day=Math.cos(a)>0;st.textContent=day?"المكان A الآن في النهار.":"المكان A الآن في الليل.";return day}
+r.oninput=upd;upd();
 document.getElementById("chkB").onclick=function(){
- var f=document.getElementById("fbB"),dist=Math.hypot(M.x-E.x,M.y-E.y);f.hidden=false;
- if(dist<18){okB=true;f.className="fb ok";f.textContent="أحسنت! تقاطع الدوائر الثلاث يحدّد المركز السطحي، وبؤرة الزلزال تقع تحته داخل الأرض.";
-  var c=mk("circle",{cx:E.x,cy:E.y,r:7,fill:"#FF5A4F"});map.appendChild(c);fin()}
- else{f.className="fb no";f.textContent="اقتربت أو ابتعدت. ابحث عن النقطة التي تمر بها الدوائر الثلاث معًا."}
+ var f=document.getElementById("fbB");f.hidden=false;
+ if(!upd()){okB=true;f.className="fb ok";f.textContent="أحسنت! عندما تدور الأرض ينتقل المكان من الجانب المضاء إلى الجانب المظلم فيصبح ليلًا. الأرض تكمل دورة حول محورها كل 24 ساعة.";fin()}
+ else{f.className="fb no";f.textContent="المكان A ما زال في النهار. دوّر الأرض حتى يدخل الجانب المظلم."}
 };
-document.getElementById("newB").onclick=setup;setup()
 })();
 </script>
 </body>
