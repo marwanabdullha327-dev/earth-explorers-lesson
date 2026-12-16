@@ -12,7 +12,7 @@
 
 <h1>تقييم الهدف: التصنيف</h1>
 <p>صنّف الأجزاء العشرة في المجموعات الثلاث. لديك ٢٠ دقيقة. اسحب الجزء أو اضغطه ثم اضغط المجموعة.</p>
-<div class="card"><b>الوقت: <span id="tm">١٠:٠٠</span></b></div>
+<div class="card"><b>الوقت: <span id="tm">٢٠:٠٠</span></b></div>
 <div id="dnd"><div class="pool row card" style="min-height:70px">
 <span class="chip" data-v="الوشاح">الوشاح</span><span class="chip" data-v="الفوهة">الفوهة</span><span class="chip" data-v="بؤرة الزلزال">بؤرة الزلزال</span><span class="chip" data-v="اللب الداخلي">اللب الداخلي</span><span class="chip" data-v="خزان الماجما">خزان الماجما</span><span class="chip" data-v="الصدع">الصدع</span><span class="chip" data-v="القشرة الأرضية">القشرة الأرضية</span><span class="chip" data-v="فتحة البركان">فتحة البركان</span><span class="chip" data-v="المركز السطحي">المركز السطحي</span><span class="chip" data-v="اللب الخارجي">اللب الخارجي</span></div>
 <div class="bins"><div class="bin" data-k="L" data-name="طبقات الأرض"><h3>طبقات الأرض</h3><div class="slot"></div></div><div class="bin" data-k="Q" data-name="أجزاء الزلزال"><h3>أجزاء الزلزال</h3><div class="slot"></div></div><div class="bin" data-k="V" data-name="أجزاء البركان"><h3>أجزاء البركان</h3><div class="slot"></div></div></div></div>
@@ -24,6 +24,7 @@
 <script>
 (function(){
 var K={"القشرة الأرضية":"L","الوشاح":"L","اللب الخارجي":"L","اللب الداخلي":"L","بؤرة الزلزال":"Q","المركز السطحي":"Q","الصدع":"Q","الفوهة":"V","فتحة البركان":"V","خزان الماجما":"V"};
+var G={L:"طبقات الأرض",Q:"أجزاء الزلزال",V:"أجزاء البركان"},HT={"القشرة الأرضية":"طبقة صخرية رقيقة هي سطح الأرض الخارجي","الوشاح":"أسمك طبقات الأرض وتقع تحت القشرة","اللب الخارجي":"طبقة سائلة تحيط باللب الداخلي","اللب الداخلي":"طبقة صلبة في مركز الأرض","بؤرة الزلزال":"النقطة داخل الأرض التي يبدأ منها الزلزال","المركز السطحي":"النقطة على السطح فوق بؤرة الزلزال مباشرة","الصدع":"شق في القشرة تتحرك عنده الصخور","الفوهة":"فتحة في قمة البركان تخرج منها المواد","فتحة البركان":"المجرى الذي تصعد منه الماجما إلى السطح","خزان الماجما":"مكان تتجمع فيه الماجما تحت البركان"};
 var d=initDnd({root:"#dnd"}),t0=Date.now(),LIM=1200,over=false,tm=document.getElementById("tm");
 function fmt(s){var m=Math.floor(s/60),x=s%60;return EEL.ar((m<10?"0":"")+m+":"+(x<10?"0":"")+x)}
 var iv=setInterval(function(){var left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){left=0;over=true;clearInterval(iv)}tm.textContent=fmt(left)},500);
@@ -34,7 +35,7 @@ document.getElementById("chk").onclick=function(){
  var pass=ok>=8,el=Math.floor((Date.now()-t0)/1000),inTime=el<=LIM;
  if(pass&&inTime)clearInterval(iv);
  var h='<h2>'+(pass&&inTime?"تحقق الهدف":"لم يتحقق الهدف بعد")+'</h2><p class="score">'+EEL.ar(ok)+' من ١٠</p><p>الدقة: '+EEL.ar(ok*10)+'٪، والمعيار ٨٠٪. زمنك: '+fmt(el)+(inTime?"":" (تجاوزتَ ٢٠ دقيقة)")+'.</p>';
- if(bad.length)h+='<div class="fb no">راجع هذه الأجزاء: '+bad.join("، ")+'.</div>';
+ if(bad.length)h+='<div class="fb no"><b>راجع هذه الأجزاء:</b><ul>'+bad.map(function(v){return '<li>'+v+': من '+G[K[v]]+'، فهو '+HT[v]+'.</li>'}).join('')+'</ul></div>';
  if(pass&&inTime)h+='<a class="btn" href="../">عد إلى مركز الرصد</a>';
  else h+='<button class="btn alt" type="button" onclick="location.reload()">أعد المحاولة</button>';
  r.innerHTML=h;
