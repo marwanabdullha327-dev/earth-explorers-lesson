@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>مدينة الرصد 3D | المسار الأول (المتدرب)</title>
+  <style>@font-face{font-family:Tajawal;font-weight:400;src:url(../assets/fonts/tajawal-arabic-400-normal.woff2) format("woff2")}@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(../assets/fonts/tajawal-arabic-700-normal.woff2) format("woff2")}@font-face{font-family:Tajawal;font-weight:900;src:url(../assets/fonts/tajawal-arabic-700-normal.woff2) format("woff2")}</style>
+  <!-- Three.js r128 -->
+  <script src="../assets/vendor/three-r128.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif;
+      background: #38bdf8;
+      color: var(--text);
+    }
+
+    /* Fullscreen 3D Canvas */
+    #gameCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 180;
+    }
+
+    /* Floating Glassmorphism Top HUD */
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 60;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .brand .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+    }
+    .brand .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      color: #1d4ed8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(203, 213, 225, 0.9);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .pill.score { background: #fffbeb; border-color: #fcd34d; color: #b45309; }
+    .pill.streak { background: #f5f3ff; border-color: #c4b5fd; color: #6d28d9; }
+    .pill.progress { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .pill.mistakes { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+
+    .btn {
+      border: none;
+      border-radius: 15px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.2), 0 8px 16px rgba(15, 23, 42, 0.12);
+    }
+    .btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.2);
+    }
+    .btn-primary { background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; }
+    .btn-success { background: linear-gradient(180deg, #10b981, #059669); color: #fff; }
+    .btn-warning { background: linear-gradient(180deg, #fbbf24, #d97706); color: #fff; }
+    .btn-danger  { background: linear-gradient(180deg, #ef4444, #dc2626); color: #fff; }
+    .btn-light   { background: rgba(255, 255, 255, 0.92); color: var(--text); border: 1.5px solid #cbd5e1; }
+    .btn-sm { padding: 5px 12px; font-size: 0.82rem; border-radius: 12px; box-shadow: 0 3px 0 rgba(15,23,42,0.16); }
+
+    .hidden { display: none !important; }
+
+    /* Bottom City Controls */
+    .city-hud {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 12px;
+    }
+
+    .dpad {
+      direction: ltr;
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 50px);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 8px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+    }
+    .dpad button {
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(226,232,240,0.9));
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(100, 116, 139, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease;
+    }
+    .dpad button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(100, 116, 139, 0.6);
+      background: #dbeafe;
+    }
+    .dpad .up    { grid-column: 2; grid-row: 1; }
+    .dpad .right { grid-column: 3; grid-row: 2; }
+    .dpad .down  { grid-column: 2; grid-row: 2; }
+    .dpad .left  { grid-column: 1; grid-row: 2; }
+
+    .hint-chip {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      color: #334155;
+      max-width: 320px;
+      line-height: 1.5;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+    @media (max-width: 640px) {
+      .hint-chip { display: none; }
+      .dpad {
+        margin: 0 auto;
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(2, 46px);
+      }
+      .topbar { top: 8px; left: 8px; right: 8px; padding: 6px 10px; border-radius: 18px; }
+      .brand { font-size: 1rem; }
+      .pill { font-size: 0.78rem; padding: 3px 8px; }
+    }
+
+    /* Mission Overlay Card */
+    .mission-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 82px 14px 16px;
+      overflow-y: auto;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .mission-panel {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position: relative;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mission-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .mission-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lives-bar {
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      border-radius: 999px;
+      padding: 2px 12px;
+    }
+    .mission-status {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border: 2px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 14px;
+      color: #0369a1;
+    }
+
+    /* Mission 1: Catch Falling Items */
+    .catch-arena {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      background: radial-gradient(circle at top, #e0f2fe, #f8fafc 75%);
+      border: 3px dashed #38bdf8;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .falling-item {
+      position: absolute;
+      top: -60px;
+      padding: 10px 18px;
+      background: #fff;
+      border: 3px solid #2563eb;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.02rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: transform 0.1s ease;
+    }
+    .falling-item:active { transform: scale(0.9); }
+
+    /* Mission 2: Order Ice Stages */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .order-slot {
+      min-height: 78px;
+      border: 3px dashed #94a3b8;
+      border-radius: 18px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+    .order-slot.filled {
+      border-style: solid;
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+      transform: scale(1.03);
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .stage-card {
+      background: #fff;
+      border: 3px solid #3b82f6;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 5px 0 #1d4ed8;
+      transition: transform 0.12s ease;
+    }
+    .stage-card:active { transform: translateY(3px); }
+    .stage-card:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
+
+    /* Mission 3: Memory Game */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .memory-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mem-card {
+      min-height: 106px;
+      border-radius: 18px;
+      border: 3px solid #6366f1;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 5px 0 #3730a3;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .mem-card:hover { transform: translateY(-2px); }
+    .mem-card.flipped {
+      background: #fff;
+      color: #0f172a;
+      border-color: #3b82f6;
+      box-shadow: 0 5px 0 #cbd5e1;
+    }
+    .mem-card.matched {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    /* Mission 4: Landing Strip */
+    .landing-arena {
+      position: relative;
+      height: 270px;
+      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 68%, #475569 100%);
+      border: 3px solid #0284c7;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .landing-pod {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 10px;
+      background: #fff;
+      border: 4px solid #0f172a;
+      border-radius: 22px;
+      padding: 10px 22px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+    }
+    .landing-timer-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 11px;
+      background: rgba(255,255,255,0.4);
+    }
+    .landing-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+    }
+    .pads-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    /* Mission 5: Measurement Tools */
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .timer-badge.urgent {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .scenario-box {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 3px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Floating +N Score Popup */
+    .float-popup {
+      position: fixed;
+      z-index: 220;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #10b981;
+      text-shadow: 0 2px 0 #fff, 0 5px 12px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+    .float-popup.bad { color: #ef4444; }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -70px) scale(1.28); }
+    }
+
+    /* Generic Overlay Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .modal {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 28px;
+      border: 4px solid #e2e8f0;
+      padding: 26px;
+      width: 100%;
+      max-width: 490px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal h2 { margin: 8px 0; font-size: 1.55rem; font-weight: 900; }
+    .medal-badge { font-size: 4.4rem; margin: 4px 0; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.18)); }
+    .stars-display { font-size: 2.2rem; letter-spacing: 4px; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen 3D World -->
+  <canvas id="gameCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Glassmorphism Top HUD Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">🏙️</span>
+      <span>مدينة الرصد 3D</span>
+      <span class="tag">المتدرب</span>
+    </div>
+
+    <div class="stats-row">
+      <div class="pill progress" id="statProgress">المباني: ٠/٥</div>
+      <div class="pill score" id="statScore">النقاط: ٠</div>
+      <div class="pill streak" id="statStreak">المتتالية: ×١</div>
+      <div class="pill mistakes" id="statMistakes">الأخطاء: ٠</div>
+      <button class="btn btn-light btn-sm" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
+      <button class="btn btn-warning btn-sm hidden" id="backToCityBtn" onclick="returnToCity()">🏙️ العودة إلى المدينة</button>
+    </div>
+  </header>
+
+  <!-- City Mode Controls -->
+  <div class="city-hud" id="cityHud">
+    <div class="dpad" aria-label="أزرار الحركة">
+      <button class="up"    onpointerdown="setPadDir(0,-1)" onpointerup="setPadDir(0,0)" onpointerleave="setPadDir(0,0)" aria-label="فوق">⬆️</button>
+      <button class="right" onpointerdown="setPadDir(1,0)"  onpointerup="setPadDir(0,0)" onpointerleave="setPadDir(0,0)" aria-label="يمين">➡️</button>
+      <button class="down"  onpointerdown="setPadDir(0,1)"  onpointerup="setPadDir(0,0)" onpointerleave="setPadDir(0,0)" aria-label="تحت">⬇️</button>
+      <button class="left"  onpointerdown="setPadDir(-1,0)" onpointerup="setPadDir(0,0)" onpointerleave="setPadDir(0,0)" aria-label="يسار">⬅️</button>
+    </div>
+    <div class="hint-chip">
+      <strong>استكشف مدينة الرصد ثلاثية الأبعاد ✨</strong><br>
+      تحرّك بـ <b>الأسهم / WASD</b> أو <b>أزرار الشاشة</b> أو <b>المس الأرض</b> لدخول أبواب المباني الخمسة!
+    </div>
+  </div>
+
+  <!-- Mission Overlay -->
+  <div class="mission-backdrop hidden" id="missionBackdrop">
+    <section class="mission-panel" id="missionPanel">
+      <div class="mission-header">
+        <div class="mission-title" id="missionTitle">🧪 مختبر المواد</div>
+        <div class="lives-bar" id="missionLives">❤️❤️❤️</div>
+      </div>
+      <div class="mission-status" id="missionStatus">التعليمات</div>
+      <div id="missionContent"></div>
+    </section>
+  </div>
+
+  <!-- Generic Overlay Modal -->
+  <div class="overlay hidden" id="overlay">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    // ======================
+    // Utilities & Arabic Digits
+    // ======================
+    const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    function toAr(num) {
+      return String(num).replace(/\d/g, d => AR_DIGITS[d]);
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ======================
+    // WebAudio Sound Engine
+    // ======================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+    function sfxCorrect() { playTone(523.25,'triangle',0.12,0.14,0); playTone(659.25,'triangle',0.14,0.14,0.07); playTone(783.99,'triangle',0.16,0.12,0.14); }
+    function sfxWrong()   { playTone(230,'sawtooth',0.18,0.09,0); playTone(165,'sawtooth',0.24,0.09,0.1); }
+    function sfxWin()     { [523.25,659.25,783.99,1046.5].forEach((f,i)=>playTone(f,'triangle',0.24,0.14,i*0.09)); }
+    function sfxStep()    { playTone(270 + Math.random()*50,'sine',0.045,0.03,0); }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊 الصوت' : '🔇 صامت';
+    }
+
+    // ======================
+    // Floating +N Popup & Confetti
+    // ======================
+    function showPopup(text, isBad = false, x = window.innerWidth / 2, y = window.innerHeight * 0.35) {
+      const el = document.createElement('div');
+      el.className = 'float-popup' + (isBad ? ' bad' : '');
+      el.textContent = text;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ef4444','#f59e0b','#10b981','#3b82f6','#a855f7','#ec4899','#06b6d4'];
+      const pieces = Array.from({ length: 160 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 260,
+        r: 6 + Math.random() * 7,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 5,
+        vy: 3 + Math.random() * 5.5,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += 5.5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 0.55);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 240) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ======================
+    // Game State & Buildings Config
+    // ======================
+    const BUILDINGS = [
+      { id: 'lab',      icon: '🧪', name: 'مختبر المواد',    mission: 'اصطد المواد',       x: -11.5, z: -8.5, accent: '#3b82f6' },
+      { id: 'ice',      icon: '🏔️', name: 'محطة الثلج',      mission: 'رتّب الإقلاع',       x:  11.5, z: -8.5, accent: '#0ea5e9' },
+      { id: 'museum',   icon: '🏛️', name: 'متحف المصطلحات',  mission: 'لعبة الذاكرة',       x: -11.5, z:  8.5, accent: '#8b5cf6' },
+      { id: 'landing',  icon: '🛬', name: 'مدرج الهبوط',     mission: 'الهبوط على المنصات', x:   0,   z: 13.5, accent: '#f59e0b' },
+      { id: 'workshop', icon: '🔬', name: 'ورشة القياس',     mission: 'اختر الأداة',        x:  11.5, z:  8.5, accent: '#10b981' }
+    ];
+
+    let state = {
+      score: 0,
+      streak: 1,
+      totalMistakes: 0,
+      completed: {},
+      currentMission: null,
+      lives: 3,
+      missionMistakes: 0
+    };
+
+    let activeIntervals = [];
+    function clearMissionTimers() {
+      activeIntervals.forEach(id => clearInterval(id));
+      activeIntervals = [];
+    }
+
+    function updateTopBar() {
+      const done = Object.keys(state.completed).length;
+      document.getElementById('statProgress').textContent = `المباني: ${toAr(done)}/٥`;
+      document.getElementById('statScore').textContent = `النقاط: ${toAr(state.score)}`;
+      document.getElementById('statStreak').textContent = `المتتالية: ×${toAr(state.streak)}`;
+      document.getElementById('statMistakes').textContent = `الأخطاء: ${toAr(state.totalMistakes)}`;
+    }
+
+    function updateLivesUI() {
+      const h = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+      document.getElementById('missionLives').textContent = h;
+    }
+
+    function registerCorrect(e, txt) {
+      sfxCorrect();
+      const gained = 10 * state.streak;
+      state.score += gained;
+      state.streak = Math.min(4, state.streak + 1);
+      updateTopBar();
+      const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+      const y = e && e.clientY ? e.clientY : window.innerHeight * 0.35;
+      showPopup(txt || `+${toAr(gained)}`, false, x, y);
+    }
+
+    function registerWrong(msg = 'خطأ! -❤️', e = null) {
+      sfxWrong();
+      state.streak = 1;
+      state.lives--;
+      state.missionMistakes++;
+      state.totalMistakes++;
+      updateTopBar();
+      updateLivesUI();
+      const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+      const y = e && e.clientY ? e.clientY : window.innerHeight * 0.35;
+      showPopup(msg, true, x, y);
+      if (state.lives <= 0) {
+        clearMissionTimers();
+        showOutOfLivesModal();
+        return true;
+      }
+      return false;
+    }
+
+    // ======================
+    // CanvasTexture Helper for 3D Arabic Floating Labels (Sprites)
+    // ======================
+    function createLabelSprite(text, isCompleted = false) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+
+      // Rounded pill background
+      ctx.save();
+      ctx.fillStyle = isCompleted ? 'rgba(220, 252, 231, 0.96)' : 'rgba(255, 255, 255, 0.95)';
+      ctx.strokeStyle = isCompleted ? '#10b981' : '#1e293b';
+      ctx.lineWidth = 8;
+      const x = 16, y = 16, w = 480, h = 96, r = 44;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Arabic text
+      ctx.font = 'bold 42px Tajawal, Tahoma, sans-serif';
+      ctx.fillStyle = isCompleted ? '#065f46' : '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.direction = 'rtl';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(6.4, 1.6, 1);
+      sprite.renderOrder = 10;
+      return sprite;
+    }
+
+    // ======================
+    // Three.js Stylized 3D World
+    // ======================
+    let scene, camera, renderer, groundMesh, waterMesh, targetMarker;
+    let playerGroup, leftArm, rightArm, leftLeg, rightLeg;
+    let buildingObjects = {};
+    let clouds = [], birds = [], fountainDrops = [], labBubbles = [], snowFlakes = [], workshopGears = [];
+    let balloonGroup, museumAtom, beaconLight;
+    const keys = {};
+    let padDir = { x: 0, z: 0 };
+    let moveTarget = null;
+    let stepCooldown = 0;
+    const clock = new THREE.Clock();
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    function init3D() {
+      const canvas = document.getElementById('gameCanvas');
+      scene = new THREE.Scene();
+
+      // Warm stylized sky backdrop + soft exponential fog
+      scene.background = new THREE.Color(0x7dd3fc);
+      scene.fog = new THREE.FogExp2(0xbae6fd, 0.0115);
+
+      camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 200);
+      camera.position.set(0, 20, 28);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      // Sky Dome Gradient
+      const skyCanvas = document.createElement('canvas');
+      skyCanvas.width = 16; skyCanvas.height = 256;
+      const sctx = skyCanvas.getContext('2d');
+      const grad = sctx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0.0, '#0284c7');
+      grad.addColorStop(0.45, '#38bdf8');
+      grad.addColorStop(0.75, '#bae6fd');
+      grad.addColorStop(1.0, '#fef3c7');
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 16, 256);
+      const skyTex = new THREE.CanvasTexture(skyCanvas);
+      const skyDome = new THREE.Mesh(
+        new THREE.SphereGeometry(120, 24, 16),
+        new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+      );
+      scene.add(skyDome);
+
+      // Warm Pixar-like Lighting
+      const hemi = new THREE.HemisphereLight(0xf0f9ff, 0x4ade80, 0.85);
+      hemi.position.set(0, 40, 0);
+      scene.add(hemi);
+
+      const sun = new THREE.DirectionalLight(0xfffbeb, 1.15);
+      sun.position.set(22, 34, 18);
+      sun.castShadow = true;
+      sun.shadow.mapSize.width = 2048;
+      sun.shadow.mapSize.height = 2048;
+      sun.shadow.camera.near = 5;
+      sun.shadow.camera.far = 85;
+      const d = 28;
+      sun.shadow.camera.left = -d;
+      sun.shadow.camera.right = d;
+      sun.shadow.camera.top = d;
+      sun.shadow.camera.bottom = -d;
+      sun.shadow.bias = -0.0005;
+      scene.add(sun);
+
+      // Animated Turquoise Sea
+      const waterGeo = new THREE.PlaneGeometry(240, 240, 32, 32);
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x0ea5e9,
+        emissive: 0x0284c7,
+        emissiveIntensity: 0.12,
+        roughness: 0.18,
+        metalness: 0.15,
+        flatShading: true
+      });
+      waterMesh = new THREE.Mesh(waterGeo, waterMat);
+      waterMesh.rotation.x = -Math.PI / 2;
+      waterMesh.position.y = -2.3;
+      scene.add(waterMesh);
+
+      // Sandy Beach Base
+      const beach = new THREE.Mesh(
+        new THREE.CylinderGeometry(27.2, 24, 2.2, 48),
+        new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.95 })
+      );
+      beach.position.y = -1.7;
+      beach.receiveShadow = true;
+      scene.add(beach);
+
+      // Main Lush Grass Island (Raycasting Target)
+      groundMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(24.2, 25.5, 1.6, 48),
+        new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.88 })
+      );
+      groundMesh.position.y = -0.8;
+      groundMesh.receiveShadow = true;
+      scene.add(groundMesh);
+
+      // Decorative Rocky Cliff Edges around Island
+      const rockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.95, flatShading: true });
+      for (let i = 0; i < 18; i++) {
+        const angle = (i / 18) * Math.PI * 2;
+        const r = 24.5 + (i % 2) * 1.4;
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.4 + (i % 3) * 0.55, 0), rockMat);
+        rock.position.set(Math.cos(angle) * r, -1.2, Math.sin(angle) * r);
+        rock.scale.y = 0.7;
+        rock.rotation.set(i, i * 0.5, 0);
+        rock.receiveShadow = true;
+        scene.add(rock);
+      }
+
+      // Central Stone Plaza
+      const plaza = new THREE.Mesh(
+        new THREE.CylinderGeometry(5.2, 5.4, 0.16, 32),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 })
+      );
+      plaza.position.y = 0.08;
+      plaza.receiveShadow = true;
+      scene.add(plaza);
+
+      // Animated Central Fountain with Spraying Water Drops
+      const fBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.1, 2.3, 0.55, 24),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.6 })
+      );
+      fBase.position.y = 0.3;
+      fBase.castShadow = true;
+      scene.add(fBase);
+
+      const fWater = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.75, 1.75, 0.58, 24),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.3, roughness: 0.1 })
+      );
+      fWater.position.y = 0.32;
+      scene.add(fWater);
+
+      const fPillar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.5, 1.6, 12),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+      );
+      fPillar.position.y = 1.0;
+      scene.add(fPillar);
+
+      const dropMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+      for (let i = 0; i < 16; i++) {
+        const drop = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 6), dropMat);
+        drop.userData = { angle: (i / 16) * Math.PI * 2, phase: Math.random() };
+        fountainDrops.push(drop);
+        scene.add(drop);
+      }
+
+      // Stone Paths & Warm Lamp Posts
+      const pathMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.88 });
+      const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 });
+      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+
+      BUILDINGS.forEach(b => {
+        const len = Math.hypot(b.x, b.z);
+        const road = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.1, len), pathMat);
+        road.position.set(b.x / 2, 0.04, b.z / 2);
+        road.rotation.y = Math.atan2(b.x, b.z);
+        road.receiveShadow = true;
+        scene.add(road);
+
+        // Warm street lamp halfway along path
+        const lx = b.x * 0.48 - (b.z / len) * 2.0;
+        const lz = b.z * 0.48 + (b.x / len) * 2.0;
+        const lamp = new THREE.Group();
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 2.5, 8), poleMat);
+        pole.position.y = 1.25;
+        pole.castShadow = true;
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), bulbMat);
+        bulb.position.y = 2.6;
+        lamp.add(pole, bulb);
+        lamp.position.set(lx, 0, lz);
+        scene.add(lamp);
+      });
+
+      // Colorful Low-Poly Trees & Flowers
+      const treePalette = [0x16a34a, 0x22c55e, 0x10b981, 0x65a30d];
+      const treeSpots = [
+        [-18, -2], [-19, 4], [18, -2], [19, 4],
+        [-5, -17], [5, -17], [-16, -15], [16, -15],
+        [-17, 15], [17, 15], [0, -19], [-8, -14], [8, -14]
+      ];
+      treeSpots.forEach(([x, z], i) => {
+        const s = 0.85 + (i % 3) * 0.25;
+        const t = new THREE.Group();
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.24 * s, 0.36 * s, 1.7 * s, 8),
+          new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 })
+        );
+        trunk.position.y = 0.85 * s;
+        trunk.castShadow = true;
+        const leafMat = new THREE.MeshStandardMaterial({ color: treePalette[i % treePalette.length], flatShading: true });
+        const leaves1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.35 * s, 0), leafMat);
+        leaves1.position.y = 2.35 * s;
+        leaves1.castShadow = true;
+        const leaves2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95 * s, 0), leafMat);
+        leaves2.position.set(0.45 * s, 3.0 * s, 0.2 * s);
+        leaves2.castShadow = true;
+        t.add(trunk, leaves1, leaves2);
+        t.position.set(x, 0, z);
+        scene.add(t);
+      });
+
+      // Small colorful flowers around plaza
+      const flowerColors = [0xf43f5e, 0xfbbf24, 0xa855f7, 0x38bdf8, 0xfb923c];
+      for (let i = 0; i < 28; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 6.2 + Math.random() * 14;
+        const f = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.22, 0),
+          new THREE.MeshStandardMaterial({ color: flowerColors[i % flowerColors.length] })
+        );
+        f.position.set(Math.cos(a) * r, 0.16, Math.sin(a) * r);
+        scene.add(f);
+      }
+
+      // Soft Drifting Clouds
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
+      for (let i = 0; i < 9; i++) {
+        const c = new THREE.Group();
+        for (let j = 0; j < 3; j++) {
+          const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5 + Math.random() * 0.6, 0), cloudMat);
+          puff.position.set((j - 1) * 1.5, Math.random() * 0.35, 0);
+          c.add(puff);
+        }
+        c.position.set(-32 + Math.random() * 64, 15 + Math.random() * 6, -24 + Math.random() * 38);
+        clouds.push(c);
+        scene.add(c);
+      }
+
+      // Colorful Hot Air Balloon floating in the sky
+      balloonGroup = new THREE.Group();
+      const bEnv = new THREE.Mesh(
+        new THREE.SphereGeometry(2.3, 14, 12),
+        new THREE.MeshStandardMaterial({ color: 0xf43f5e, flatShading: true })
+      );
+      bEnv.position.y = 2.6;
+      const bStripe = new THREE.Mesh(
+        new THREE.TorusGeometry(2.05, 0.32, 8, 16),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24 })
+      );
+      bStripe.rotation.x = Math.PI / 2;
+      bStripe.position.y = 2.6;
+      const basket = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.75, 0.95),
+        new THREE.MeshStandardMaterial({ color: 0x92400e })
+      );
+      basket.position.y = -0.5;
+      balloonGroup.add(bEnv, bStripe, basket);
+      balloonGroup.position.set(-16, 13, -14);
+      scene.add(balloonGroup);
+
+      // Simple Circling Birds
+      const birdMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+      for (let i = 0; i < 6; i++) {
+        const bird = new THREE.Group();
+        const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.08, 0.22), birdMat);
+        wingL.position.x = -0.32;
+        const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.08, 0.22), birdMat);
+        wingR.position.x = 0.32;
+        bird.add(wingL, wingR);
+        bird.userData = { angle: (i / 6) * Math.PI * 2, radius: 14 + i * 2.2, height: 11 + (i % 3) * 1.8 };
+        birds.push(bird);
+        scene.add(bird);
+      }
+
+      // Build the 5 Unique Creative 3D Buildings
+      BUILDINGS.forEach(b => buildUniqueBuilding(b));
+
+      // Tap-to-walk Target Marker
+      targetMarker = new THREE.Mesh(
+        new THREE.RingGeometry(0.45, 0.78, 28),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide })
+      );
+      targetMarker.rotation.x = -Math.PI / 2;
+      targetMarker.position.y = 0.14;
+      targetMarker.visible = false;
+      scene.add(targetMarker);
+
+      // Cute Animated Explorer Player Character
+      playerGroup = new THREE.Group();
+      const torso = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.4, 0.5, 0.95, 12),
+        new THREE.MeshStandardMaterial({ color: 0x2563eb })
+      );
+      torso.position.y = 0.85;
+      torso.castShadow = true;
+
+      const backpack = new THREE.Mesh(
+        new THREE.BoxGeometry(0.6, 0.68, 0.34),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b })
+      );
+      backpack.position.set(0, 0.9, -0.44);
+      backpack.castShadow = true;
+
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xfde68a })
+      );
+      head.position.y = 1.68;
+      head.castShadow = true;
+
+      const hat = new THREE.Mesh(
+        new THREE.ConeGeometry(0.54, 0.48, 12),
+        new THREE.MeshStandardMaterial({ color: 0xef4444 })
+      );
+      hat.position.y = 2.15;
+      hat.castShadow = true;
+
+      const armMat = new THREE.MeshStandardMaterial({ color: 0x60a5fa });
+      leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), armMat);
+      leftArm.position.set(-0.56, 0.95, 0);
+      rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), armMat);
+      rightArm.position.set(0.56, 0.95, 0);
+
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
+      leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.52, 0.24), legMat);
+      leftLeg.position.set(-0.22, 0.26, 0);
+      rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.52, 0.24), legMat);
+      rightLeg.position.set(0.22, 0.26, 0);
+
+      // Soft selection ring under player
+      const pRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.62, 0.82, 24),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })
+      );
+      pRing.rotation.x = -Math.PI / 2;
+      pRing.position.y = 0.08;
+
+      playerGroup.add(torso, backpack, head, hat, leftArm, rightArm, leftLeg, rightLeg, pRing);
+      playerGroup.position.set(0, 0, 5.2);
+      scene.add(playerGroup);
+
+      // Events
+      window.addEventListener('resize', onResize);
+      window.addEventListener('keydown', e => {
+        const k = e.key.toLowerCase();
+        keys[k] = true;
+        if (['arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
+      });
+      window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+      // Click/Tap Raycaster on 3D Ground
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.currentMission || !document.getElementById('overlay').classList.contains('hidden')) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObject(groundMesh);
+        if (hits.length > 0) {
+          const p = hits[0].point;
+          if (Math.hypot(p.x, p.z) < 22.2) {
+            moveTarget = new THREE.Vector3(p.x, 0, p.z);
+            targetMarker.position.set(p.x, 0.14, p.z);
+            targetMarker.visible = true;
+          }
+        }
+      });
+
+      animate3D();
+    }
+
+    function buildUniqueBuilding(b) {
+      const group = new THREE.Group();
+      group.position.set(b.x, 0, b.z);
+      let labelY = 6.2;
+
+      if (b.id === 'lab') {
+        // 🧪 مختبر المواد: Blue base + translucent glass dome + colorful test tubes + rising bubbles
+        const base = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.6, 2.9, 2.1, 16),
+          new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.45 })
+        );
+        base.position.y = 1.05;
+        base.castShadow = true;
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(2.3, 20, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65, roughness: 0.1 })
+        );
+        dome.position.y = 2.1;
+        const tubeColors = [0xef4444, 0x22c55e, 0xfbbf24];
+        tubeColors.forEach((tc, i) => {
+          const tube = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.32, 0.32, 2.3, 12),
+            new THREE.MeshStandardMaterial({ color: tc, emissive: tc, emissiveIntensity: 0.25 })
+          );
+          tube.position.set((i - 1) * 1.15, 2.2, 2.35);
+          group.add(tube);
+        });
+        for (let i = 0; i < 6; i++) {
+          const bub = new THREE.Mesh(
+            new THREE.SphereGeometry(0.2 + Math.random() * 0.14, 8, 8),
+            new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.85 })
+          );
+          bub.userData = { baseX: (Math.random() - 0.5) * 2.2, phase: Math.random() };
+          labBubbles.push(bub);
+          group.add(bub);
+        }
+        group.add(base, dome);
+      } else if (b.id === 'ice') {
+        // 🏔️ محطة الثلج: Snow mountain peak + ice cabin + falling snow
+        const mtn1 = new THREE.Mesh(
+          new THREE.ConeGeometry(3.2, 4.6, 7),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, flatShading: true })
+        );
+        mtn1.position.y = 2.3;
+        mtn1.castShadow = true;
+        const cap = new THREE.Mesh(
+          new THREE.ConeGeometry(1.65, 2.2, 7),
+          new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true })
+        );
+        cap.position.y = 3.7;
+        const pad = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.1, 2.3, 0.35, 16),
+          new THREE.MeshStandardMaterial({ color: 0xe0f2fe })
+        );
+        pad.position.set(0, 0.2, 2.1);
+        for (let i = 0; i < 12; i++) {
+          const flake = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+          flake.userData = { x: (Math.random() - 0.5) * 5, z: (Math.random() - 0.5) * 5, phase: Math.random() };
+          snowFlakes.push(flake);
+          group.add(flake);
+        }
+        group.add(mtn1, cap, pad);
+        labelY = 6.5;
+      } else if (b.id === 'museum') {
+        // 🏛️ متحف المصطلحات: Classical columns + purple/gold temple + rotating atom above
+        const base = new THREE.Mesh(
+          new THREE.BoxGeometry(5.0, 0.6, 4.2),
+          new THREE.MeshStandardMaterial({ color: 0x7c3aed })
+        );
+        base.position.y = 0.3;
+        base.castShadow = true;
+        const hall = new THREE.Mesh(
+          new THREE.BoxGeometry(3.8, 2.8, 3.0),
+          new THREE.MeshStandardMaterial({ color: 0xede9fe })
+        );
+        hall.position.y = 1.9;
+        hall.castShadow = true;
+        for (let i = -1.7; i <= 1.71; i += 1.13) {
+          const col = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.22, 0.25, 2.9, 10),
+            new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+          );
+          col.position.set(i, 1.9, 1.85);
+          col.castShadow = true;
+          group.add(col);
+        }
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(3.8, 1.6, 4),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.3 })
+        );
+        roof.position.y = 4.0;
+        roof.rotation.y = Math.PI / 4;
+        roof.castShadow = true;
+
+        museumAtom = new THREE.Group();
+        const core = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.08, 8, 20), new THREE.MeshBasicMaterial({ color: 0xa855f7 }));
+        const ring2 = ring1.clone();
+        ring2.rotation.x = Math.PI / 2;
+        museumAtom.add(core, ring1, ring2);
+        museumAtom.position.y = 5.5;
+        group.add(base, hall, roof, museumAtom);
+        labelY = 7.4;
+      } else if (b.id === 'landing') {
+        // 🛬 مدرج الهبوط: Striped runway + control tower + rotating beacon
+        const runway = new THREE.Mesh(
+          new THREE.BoxGeometry(6.8, 0.25, 3.8),
+          new THREE.MeshStandardMaterial({ color: 0x334155 })
+        );
+        runway.position.y = 0.14;
+        runway.receiveShadow = true;
+        for (let i = -2.2; i <= 2.21; i += 1.45) {
+          const stripe = new THREE.Mesh(
+            new THREE.BoxGeometry(0.8, 0.28, 0.35),
+            new THREE.MeshBasicMaterial({ color: 0xfef08a })
+          );
+          stripe.position.set(i, 0.15, 0);
+          group.add(stripe);
+        }
+        const tower = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.6, 0.9, 4.4, 8),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b })
+        );
+        tower.position.set(-2.6, 2.2, -1.2);
+        tower.castShadow = true;
+        const deck = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.15, 0.9, 0.85, 10),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+        );
+        deck.position.set(-2.6, 4.6, -1.2);
+        beaconLight = new THREE.Mesh(
+          new THREE.SphereGeometry(0.32, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xef4444 })
+        );
+        beaconLight.position.set(-2.6, 5.3, -1.2);
+        group.add(runway, tower, deck, beaconLight);
+        labelY = 6.9;
+      } else if (b.id === 'workshop') {
+        // 🔬 ورشة القياس: Green/Yellow workshop + spinning gears
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(4.4, 3.0, 3.8),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.5 })
+        );
+        body.position.y = 1.5;
+        body.castShadow = true;
+        const roof = new THREE.Mesh(
+          new THREE.BoxGeometry(4.8, 0.65, 4.2),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24 })
+        );
+        roof.position.y = 3.2;
+        roof.castShadow = true;
+        const gear1 = new THREE.Mesh(
+          new THREE.TorusGeometry(0.9, 0.24, 6, 10),
+          new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.3 })
+        );
+        gear1.position.set(-1.3, 4.0, 1.5);
+        const gear2 = new THREE.Mesh(
+          new THREE.TorusGeometry(0.65, 0.2, 6, 8),
+          new THREE.MeshStandardMaterial({ color: 0x34d399, metalness: 0.3 })
+        );
+        gear2.position.set(0.3, 4.3, 1.5);
+        workshopGears.push(gear1, gear2);
+        group.add(body, roof, gear1, gear2);
+        labelY = 6.2;
+      }
+
+      // Glowing Pulsing Entry Ring
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(3.0, 3.65, 36), ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.14;
+      group.add(ring);
+
+      // 3D Floating Arabic Label Sprite
+      const labelSprite = createLabelSprite(`${b.icon} ${b.name}`, false);
+      labelSprite.position.set(0, labelY, 0);
+      group.add(labelSprite);
+
+      scene.add(group);
+      buildingObjects[b.id] = { group, ringMat, labelSprite, labelY, data: b };
+    }
+
+    function updateBuildingVisuals() {
+      BUILDINGS.forEach(b => {
+        const obj = buildingObjects[b.id];
+        if (!obj) return;
+        obj.group.remove(obj.labelSprite);
+        const done = !!state.completed[b.id];
+        obj.ringMat.color.setHex(done ? 0x10b981 : 0xfde047);
+        obj.labelSprite = createLabelSprite(done ? `✅ ${b.name}` : `${b.icon} ${b.name}`, done);
+        obj.labelSprite.position.set(0, obj.labelY, 0);
+        obj.group.add(obj.labelSprite);
+      });
+    }
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function setPadDir(x, z) {
+      padDir.x = x;
+      padDir.z = z;
+      if (x !== 0 || z !== 0) {
+        moveTarget = null;
+        targetMarker.visible = false;
+      }
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+
+      // Subtle animated water shimmer
+      waterMesh.position.y = -2.3 + Math.sin(t * 1.4) * 0.12;
+
+      // Clouds & Hot air balloon
+      clouds.forEach((c, i) => {
+        c.position.x += (0.55 + (i % 3) * 0.18) * dt;
+        if (c.position.x > 36) c.position.x = -36;
+      });
+      if (balloonGroup) {
+        balloonGroup.position.y = 13 + Math.sin(t * 0.9) * 1.1;
+        balloonGroup.rotation.y = Math.sin(t * 0.4) * 0.25;
+      }
+
+      // Birds circling the island
+      birds.forEach(b => {
+        b.userData.angle += dt * 0.35;
+        b.position.x = Math.cos(b.userData.angle) * b.userData.radius;
+        b.position.z = Math.sin(b.userData.angle) * b.userData.radius;
+        b.position.y = b.userData.height + Math.sin(t * 3 + b.userData.angle) * 0.4;
+        b.rotation.y = -b.userData.angle;
+      });
+
+      // Fountain drops
+      fountainDrops.forEach(d => {
+        const p = (t * 1.2 + d.userData.phase) % 1;
+        const r = p * 1.55;
+        d.position.set(Math.cos(d.userData.angle) * r, 1.85 + Math.sin(p * Math.PI) * 1.35 - p * 1.2, Math.sin(d.userData.angle) * r);
+      });
+
+      // Building micro-animations
+      labBubbles.forEach(bub => {
+        const p = (t * 0.55 + bub.userData.phase) % 1;
+        bub.position.set(bub.userData.baseX, 2.2 + p * 3.0, Math.sin(t * 2 + bub.userData.phase * 6) * 0.6);
+      });
+      snowFlakes.forEach(f => {
+        const p = (t * 0.45 + f.userData.phase) % 1;
+        f.position.set(f.userData.x, 4.8 - p * 4.5, f.userData.z);
+      });
+      if (museumAtom) { museumAtom.rotation.y = t * 1.4; museumAtom.rotation.x = Math.sin(t) * 0.35; }
+      if (beaconLight) { beaconLight.scale.setScalar(0.85 + Math.abs(Math.sin(t * 4)) * 0.45); }
+      workshopGears.forEach((g, i) => { g.rotation.z = t * (i % 2 === 0 ? 1.6 : -2.1); });
+
+      // Player Movement
+      const canMove = !state.currentMission && document.getElementById('overlay').classList.contains('hidden');
+      let vx = 0, vz = 0;
+
+      if (canMove) {
+        if (keys['arrowup'] || keys['w']) vz -= 1;
+        if (keys['arrowdown'] || keys['s']) vz += 1;
+        if (keys['arrowleft'] || keys['a']) vx -= 1;
+        if (keys['arrowright'] || keys['d']) vx += 1;
+        vx += padDir.x;
+        vz += padDir.z;
+
+        if (vx !== 0 || vz !== 0) {
+          moveTarget = null;
+          targetMarker.visible = false;
+        } else if (moveTarget) {
+          const dx = moveTarget.x - playerGroup.position.x;
+          const dz = moveTarget.z - playerGroup.position.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 0.35) {
+            moveTarget = null;
+            targetMarker.visible = false;
+          } else {
+            vx = dx / dist;
+            vz = dz / dist;
+          }
+        }
+
+        const mag = Math.hypot(vx, vz);
+        if (mag > 0.01) {
+          const speed = 10.0;
+          playerGroup.position.x += (vx / mag) * speed * dt;
+          playerGroup.position.z += (vz / mag) * speed * dt;
+
+          const r = Math.hypot(playerGroup.position.x, playerGroup.position.z);
+          if (r > 22.0) {
+            playerGroup.position.x *= 22.0 / r;
+            playerGroup.position.z *= 22.0 / r;
+          }
+
+          playerGroup.rotation.y = Math.atan2(vx, vz);
+          const swing = Math.sin(t * 14);
+          playerGroup.position.y = Math.abs(swing) * 0.26;
+          leftArm.rotation.x = swing * 0.7;
+          rightArm.rotation.x = -swing * 0.7;
+          leftLeg.rotation.x = -swing * 0.65;
+          rightLeg.rotation.x = swing * 0.65;
+
+          stepCooldown -= dt;
+          if (stepCooldown <= 0) { sfxStep(); stepCooldown = 0.27; }
+
+          for (const b of BUILDINGS) {
+            if (state.completed[b.id]) continue;
+            if (Math.hypot(playerGroup.position.x - b.x, playerGroup.position.z - b.z) < 4.0) {
+              moveTarget = null;
+              targetMarker.visible = false;
+              openMission(b.id);
+              break;
+            }
+          }
+        } else {
+          playerGroup.position.y = 0;
+          leftArm.rotation.x = 0; rightArm.rotation.x = 0;
+          leftLeg.rotation.x = 0; rightLeg.rotation.x = 0;
+        }
+      }
+
+      // Smooth Follow Camera
+      const zf = camera.aspect < 0.8 ? 1.75 : camera.aspect < 1.2 ? 1.3 : 1;
+      const desiredCam = new THREE.Vector3(playerGroup.position.x * 0.68, 20 * zf, playerGroup.position.z * 0.68 + 26 * zf);
+      camera.position.lerp(desiredCam, 0.065);
+      camera.lookAt(playerGroup.position.x * 0.6, 1.4, playerGroup.position.z * 0.6);
+
+      // Pulse entry rings
+      BUILDINGS.forEach(b => {
+        const obj = buildingObjects[b.id];
+        obj.ringMat.opacity = state.completed[b.id] ? 0.45 : (0.55 + Math.sin(t * 4) * 0.35);
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    // ======================
+    // Mission Navigation & Modals
+    // ======================
+    function returnToCity() {
+      clearMissionTimers();
+      state.currentMission = null;
+      document.getElementById('missionBackdrop').classList.add('hidden');
+      document.getElementById('backToCityBtn').classList.add('hidden');
+      document.getElementById('cityHud').classList.remove('hidden');
+      playerGroup.position.set(0, 0, 5.2);
+      moveTarget = null;
+      targetMarker.visible = false;
+    }
+
+    function openMission(id) {
+      if (state.completed[id]) return;
+      state.currentMission = id;
+      state.lives = 3;
+      state.missionMistakes = 0;
+      updateLivesUI();
+
+      const b = BUILDINGS.find(i => i.id === id);
+      document.getElementById('missionTitle').textContent = `${b.icon} ${b.name} — ${b.mission}`;
+      document.getElementById('missionPanel').style.borderColor = b.accent;
+      document.getElementById('cityHud').classList.add('hidden');
+      document.getElementById('missionBackdrop').classList.remove('hidden');
+      document.getElementById('backToCityBtn').classList.remove('hidden');
+
+      if (id === 'lab') startLabMission();
+      else if (id === 'ice') startIceMission();
+      else if (id === 'museum') startMuseumMission();
+      else if (id === 'landing') startLandingMission();
+      else if (id === 'workshop') startWorkshopMission();
+    }
+
+    function completeCurrentMission() {
+      clearMissionTimers();
+      sfxWin();
+      const id = state.currentMission;
+      const gotStar = state.missionMistakes === 0;
+      state.completed[id] = { stars: gotStar ? 1 : 0 };
+      updateTopBar();
+      updateBuildingVisuals();
+
+      const b = BUILDINGS.find(i => i.id === id);
+      document.getElementById('modalContent').innerHTML = `
+        <div style="font-size:3.6rem;">🎉</div>
+        <h2>أحسنت! أنجزت «${b.name}»</h2>
+        <p style="font-size:1.05rem;font-weight:800;color:${gotStar ? '#d97706' : '#475569'};">
+          ${gotStar ? '⭐ حصلت على نجمة لإنجاز المهمة دون أي خطأ!' : 'أكملت المهمة بنجاح! حاول بدون أخطاء في المهام القادمة.'}
+        </p>
+        <button class="btn btn-success" onclick="closeModalAndReturn()">
+          ${Object.keys(state.completed).length === 5 ? '🏆 عرض النتيجة النهائية' : '🏙️ العودة إلى المدينة'}
+        </button>
+      `;
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+
+    function closeModalAndReturn() {
+      document.getElementById('overlay').classList.add('hidden');
+      if (Object.keys(state.completed).length === 5) showEndScreen();
+      else returnToCity();
+    }
+
+    function showOutOfLivesModal() {
+      document.getElementById('modalContent').innerHTML = `
+        <div style="font-size:3.6rem;">💔</div>
+        <h2>انتهت الأرواح</h2>
+        <p style="color:#475569;font-weight:700;">لا بأس! يمكنك المحاولة مرة أخرى وإنجاز المهمة.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+          <button class="btn btn-primary" onclick="retryMission()">🔄 إعادة المهمة</button>
+          <button class="btn btn-light" onclick="closeOverlayAndCity()">🏙️ العودة إلى المدينة</button>
+        </div>
+      `;
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+
+    function retryMission() {
+      document.getElementById('overlay').classList.add('hidden');
+      openMission(state.currentMission);
+    }
+    function closeOverlayAndCity() {
+      document.getElementById('overlay').classList.add('hidden');
+      returnToCity();
+    }
+
+    // ======================
+    // MISSION 1: 🧪 مختبر المواد
+    // ======================
+    function startLabMission() {
+      const rounds = [
+        { targetName: 'المواد الصلبة', key: 'solid', items: [
+          { label: '🪨 حجر', type: 'solid' }, { label: '🪵 خشب', type: 'solid' },
+          { label: '🧊 ثلج', type: 'solid' }, { label: '🔩 حديد', type: 'solid' },
+          { label: '💧 ماء', type: 'liquid' }, { label: '🧃 عصير', type: 'liquid' },
+          { label: '💨 هواء', type: 'gas' }, { label: '☁️ بخار', type: 'gas' }
+        ]},
+        { targetName: 'المواد السائلة', key: 'liquid', items: [
+          { label: '💧 ماء', type: 'liquid' }, { label: '🫒 زيت', type: 'liquid' },
+          { label: '🧃 عصير', type: 'liquid' }, { label: '🥛 حليب', type: 'liquid' },
+          { label: '🪨 حجر', type: 'solid' }, { label: '🪵 خشب', type: 'solid' },
+          { label: '💨 هواء', type: 'gas' }, { label: '☁️ بخار', type: 'gas' }
+        ]},
+        { targetName: 'المواد الغازية', key: 'gas', items: [
+          { label: '💨 هواء', type: 'gas' }, { label: '☁️ بخار', type: 'gas' },
+          { label: '🫧 أكسجين', type: 'gas' }, { label: '🔥 غاز الطبخ', type: 'gas' },
+          { label: '🪨 حجر', type: 'solid' }, { label: '💧 ماء', type: 'liquid' },
+          { label: '🥛 حليب', type: 'liquid' }, { label: '🧊 ثلج', type: 'solid' }
+        ]}
+      ];
+      let roundIdx = 0, hits = 0;
+      document.getElementById('missionContent').innerHTML = `<div class="catch-arena" id="catchArena"></div>`;
+      const arena = document.getElementById('catchArena');
+
+      const updateStatus = () => {
+        const r = rounds[roundIdx];
+        document.getElementById('missionStatus').textContent =
+          `الجولة ${toAr(roundIdx + 1)}/٣ — اصطد: ${r.targetName} (الإصابات: ${toAr(hits)}/٣)`;
+      };
+      updateStatus();
+
+      const spawn = setInterval(() => {
+        if (state.currentMission !== 'lab') return;
+        const r = rounds[roundIdx];
+        const pool = Math.random() < 0.58 ? r.items.filter(i => i.type === r.key) : r.items;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+        const el = document.createElement('button');
+        el.className = 'falling-item';
+        el.textContent = chosen.label;
+        el.style.left = (6 + Math.random() * 68) + '%';
+        let y = -50;
+        const speed = 1.65 + Math.random() * 1.1;
+
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (chosen.type === rounds[roundIdx].key) {
+            registerCorrect(ev);
+            el.remove();
+            hits++;
+            if (hits >= 3) {
+              roundIdx++; hits = 0;
+              if (roundIdx >= rounds.length) { completeCurrentMission(); return; }
+            }
+            updateStatus();
+          } else {
+            el.remove();
+            registerWrong('ليست من الحالة المطلوبة! -❤️', ev);
+          }
+        });
+
+        arena.appendChild(el);
+        const fall = setInterval(() => {
+          if (!document.body.contains(el)) { clearInterval(fall); return; }
+          y += speed;
+          el.style.top = y + 'px';
+          if (y > 360) { el.remove(); clearInterval(fall); }
+        }, 20);
+        activeIntervals.push(fall);
+      }, 1050);
+      activeIntervals.push(spawn);
+    }
+
+    // ======================
+    // MISSION 2: 🏔️ محطة الثلج
+    // ======================
+    function startIceMission() {
+      const correctOrder = [
+        { id: 1, label: '🧊 ثلج صلب' },
+        { id: 2, label: '💧 ينصهر' },
+        { id: 3, label: '☁️ يتبخر' },
+        { id: 4, label: '🌧️ يتكثف' }
+      ];
+      let step = 0;
+      const shuffled = shuffle(correctOrder);
+      document.getElementById('missionStatus').textContent =
+        'رتّب مراحل تغيّر الماء بالحرارة من ١ إلى ٤ بالترتيب الصحيح!';
+      document.getElementById('missionContent').innerHTML = `
+        <div class="slots-grid">
+          ${[1,2,3,4].map(n => `<div class="order-slot" id="slot-${n}"><span style="color:#64748b;">المرحلة ${toAr(n)}</span></div>`).join('')}
+        </div>
+        <div class="choices-grid" id="iceChoices"></div>
+      `;
+      const choicesEl = document.getElementById('iceChoices');
+      shuffled.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'stage-card';
+        btn.textContent = item.label;
+        btn.addEventListener('click', (ev) => {
+          if (item.id === correctOrder[step].id) {
+            registerCorrect(ev);
+            const slot = document.getElementById(`slot-${step + 1}`);
+            slot.classList.add('filled');
+            slot.textContent = item.label;
+            btn.disabled = true;
+            step++;
+            if (step === correctOrder.length) setTimeout(() => completeCurrentMission(), 400);
+          } else {
+            registerWrong('ترتيب غير صحيح! -❤️', ev);
+          }
+        });
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    // ======================
+    // MISSION 3: 🏛️ متحف المصطلحات
+    // ======================
+    function startMuseumMission() {
+      const pairs = [
+        { pairId: 1, text: 'الانصهار' }, { pairId: 1, text: 'تحوّل الصلب إلى سائل بالحرارة' },
+        { pairId: 2, text: 'التبخر' },   { pairId: 2, text: 'تحوّل السائل إلى غاز بالحرارة' },
+        { pairId: 3, text: 'التكاثف' },  { pairId: 3, text: 'تحوّل الغاز إلى سائل بالتبريد' },
+        { pairId: 4, text: 'التجمد' },   { pairId: 4, text: 'تحوّل السائل إلى صلب بالتبريد' }
+      ];
+      const cards = shuffle(pairs);
+      let first = null, locked = false, matchedCount = 0;
+
+      document.getElementById('missionStatus').textContent = 'طابق كل مصطلح مع معناه الصحيح (٤ أزواج)!';
+      document.getElementById('missionContent').innerHTML = `<div class="memory-grid" id="memGrid"></div>`;
+      const grid = document.getElementById('memGrid');
+
+      cards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'mem-card';
+        btn.textContent = '؟';
+        btn.addEventListener('click', (ev) => {
+          if (locked || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+          btn.classList.add('flipped');
+          btn.textContent = c.text;
+          if (!first) {
+            first = { btn, c };
+          } else if (first.c.pairId === c.pairId) {
+            registerCorrect(ev);
+            first.btn.classList.add('matched');
+            btn.classList.add('matched');
+            first = null;
+            matchedCount++;
+            if (matchedCount === 4) setTimeout(() => completeCurrentMission(), 400);
+          } else {
+            locked = true;
+            const prev = first.btn;
+            first = null;
+            const dead = registerWrong('ليسا متطابقين! -❤️', ev);
+            if (!dead) {
+              setTimeout(() => {
+                prev.classList.remove('flipped'); prev.textContent = '؟';
+                btn.classList.remove('flipped'); btn.textContent = '؟';
+                locked = false;
+              }, 850);
+            }
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // ======================
+    // MISSION 4: 🛬 مدرج الهبوط
+    // ======================
+    function startLandingMission() {
+      const pool = shuffle([
+        { name: '🧊 مكعب ثلج', type: 'solid' },
+        { name: '🧃 عصير برتقال', type: 'liquid' },
+        { name: '☁️ بخار الماء', type: 'gas' },
+        { name: '📘 كتاب', type: 'solid' },
+        { name: '🌊 ماء البحر', type: 'liquid' },
+        { name: '🎈 هواء البالون', type: 'gas' }
+      ]).slice(0, 5);
+      let idx = 0, timer = null;
+
+      document.getElementById('missionContent').innerHTML = `
+        <div class="landing-arena">
+          <div class="landing-pod" id="landingPod"></div>
+          <div class="landing-timer-bar"><div class="landing-timer-fill" id="landingFill"></div></div>
+        </div>
+        <div class="pads-row">
+          <button class="btn btn-primary" onclick="handleLanding('solid', event)">🪨 صلب</button>
+          <button class="btn btn-success" onclick="handleLanding('liquid', event)">💧 سائل</button>
+          <button class="btn btn-warning" onclick="handleLanding('gas', event)">💨 غاز</button>
+        </div>
+      `;
+
+      function nextPod() {
+        clearInterval(timer);
+        if (idx >= pool.length) { completeCurrentMission(); return; }
+        const item = pool[idx];
+        document.getElementById('missionStatus').textContent =
+          `الجسم الهابط ${toAr(idx + 1)}/٥ — صنّفه قبل أن يصل إلى المدرج!`;
+        const pod = document.getElementById('landingPod');
+        const fill = document.getElementById('landingFill');
+        pod.textContent = item.name;
+        let elapsed = 0, duration = 8000;
+
+        timer = setInterval(() => {
+          if (state.currentMission !== 'landing') { clearInterval(timer); return; }
+          elapsed += 80;
+          const pct = Math.min(1, elapsed / duration);
+          pod.style.top = (10 + pct * 180) + 'px';
+          fill.style.width = ((1 - pct) * 100) + '%';
+          if (elapsed >= duration) {
+            clearInterval(timer);
+            const dead = registerWrong('انتهى الوقت! -❤️');
+            if (!dead) { idx++; nextPod(); }
+          }
+        }, 80);
+        activeIntervals.push(timer);
+      }
+
+      window.handleLanding = function(choice, ev) {
+        if (state.currentMission !== 'landing' || idx >= pool.length) return;
+        clearInterval(timer);
+        if (choice === pool[idx].type) {
+          registerCorrect(ev); idx++; nextPod();
+        } else {
+          const dead = registerWrong('تصنيف خاطئ! -❤️', ev);
+          if (!dead) { idx++; nextPod(); }
+        }
+      };
+      nextPod();
+    }
+
+    // ======================
+    // MISSION 5: 🔬 ورشة القياس
+    // ======================
+    function startWorkshopMission() {
+      const questions = shuffle([
+        { text: 'قياس كتلة حجر أو تفاحة 🍎', ans: 'balance' },
+        { text: 'قياس طول كتاب أو قلم ✏️', ans: 'ruler' },
+        { text: 'قياس درجة حرارة الماء 🌡️', ans: 'thermometer' },
+        { text: 'قياس حجم سائل (ماء) 🧪', ans: 'cylinder' }
+      ]);
+      const tools = [
+        { id: 'balance', label: '⚖️ الميزان' },
+        { id: 'ruler', label: '📏 المسطرة' },
+        { id: 'thermometer', label: '🌡️ الترمومتر' },
+        { id: 'cylinder', label: '🧪 المخبار المدرّج' }
+      ];
+      let idx = 0, timer = null;
+
+      function renderQ() {
+        clearInterval(timer);
+        if (idx >= questions.length) { completeCurrentMission(); return; }
+        const q = questions[idx];
+        let timeLeft = 9;
+        document.getElementById('missionStatus').innerHTML =
+          `الموقف ${toAr(idx + 1)}/٤ — <span class="timer-badge" id="wsTimer">⏱️ ${toAr(timeLeft)} ثوانٍ</span>`;
+        document.getElementById('missionContent').innerHTML = `
+          <div class="scenario-box">${q.text}</div>
+          <div class="tools-grid">
+            ${tools.map(t => `<button class="btn btn-primary" style="padding:16px;font-size:1.1rem;" onclick="pickTool('${t.id}', event)">${t.label}</button>`).join('')}
+          </div>
+        `;
+        timer = setInterval(() => {
+          if (state.currentMission !== 'workshop') { clearInterval(timer); return; }
+          timeLeft--;
+          const badge = document.getElementById('wsTimer');
+          if (badge) {
+            badge.textContent = `⏱️ ${toAr(timeLeft)} ثوانٍ`;
+            if (timeLeft <= 3) badge.classList.add('urgent');
+          }
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            const dead = registerWrong('انتهى المؤقت! -❤️');
+            if (!dead) { idx++; renderQ(); }
+          }
+        }, 1000);
+        activeIntervals.push(timer);
+      }
+
+      window.pickTool = function(toolId, ev) {
+        if (state.currentMission !== 'workshop' || idx >= questions.length) return;
+        clearInterval(timer);
+        if (toolId === questions[idx].ans) {
+          registerCorrect(ev); idx++; renderQ();
+        } else {
+          const dead = registerWrong('أداة غير مناسبة! -❤️', ev);
+          if (!dead) { idx++; renderQ(); }
+        }
+      };
+      renderQ();
+    }
+
+    // ======================
+    // End Screen & Path Assessment
+    // ======================
+    function showEndScreen() {
+      launchConfetti();
+      sfxWin();
+      const totalStars = Object.values(state.completed).reduce((s, v) => s + v.stars, 0);
+      let medal = '🥉', medalName = 'الوسام البرونزي';
+      if (state.totalMistakes <= 2) { medal = '🥇'; medalName = 'الوسام الذهبي'; }
+      else if (state.totalMistakes <= 6) { medal = '🥈'; medalName = 'الوسام الفضي'; }
+
+      document.getElementById('modalContent').innerHTML = `
+        <div class="medal-badge">${medal}</div>
+        <h2>مبارك! أنهيت مدينة الرصد 3D</h2>
+        <div style="font-weight:900;color:#2563eb;font-size:1.18rem;">${medalName}</div>
+        <div class="stars-display">${'⭐'.repeat(totalStars)}${'☆'.repeat(5 - totalStars)}</div>
+        <p style="font-weight:800;margin:10px 0;">
+          النقاط النهائية: ${toAr(state.score)} | الأخطاء الكلية: ${toAr(state.totalMistakes)} | النجوم: ${toAr(totalStars)}/٥
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+          <button class="btn btn-success" onclick="showAssessment()">📝 تقييم المسار</button>
+          <button class="btn btn-light" onclick="restartGame()">🔄 إعادة اللعب</button>
+        </div>
+      `;
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+
+    function showAssessment() {
+      document.getElementById('modalContent').innerHTML = `
+        <div style="font-size:2.9rem;">🧠</div>
+        <h2>تقييم المسار الأول</h2>
+        <p style="font-weight:800;font-size:1.12rem;margin:12px 0;">
+          ما التغيّر الذي يحدث عندما يتحوّل الثلج إلى ماء بالتسخين؟
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;">
+          <button class="btn btn-primary" onclick="checkAssessment(true)">الانصهار</button>
+          <button class="btn btn-light" onclick="checkAssessment(false)">التجمد</button>
+          <button class="btn btn-light" onclick="checkAssessment(false)">التكاثف</button>
+          <button class="btn btn-light" onclick="checkAssessment(false)">التبخر</button>
+        </div>
+        <div id="assessFeedback" style="font-weight:800;margin-top:8px;"></div>
+      `;
+    }
+
+    function checkAssessment(isCorrect) {
+      const fb = document.getElementById('assessFeedback');
+      if (isCorrect) {
+        sfxWin();
+        launchConfetti();
+        document.getElementById('modalContent').innerHTML = `
+          <div style="font-size:3.6rem;">🚀</div>
+          <h2>إجابة صحيحة: الانصهار!</h2>
+          <p style="font-weight:700;color:#475569;">أنت الآن جاهز للانتقال إلى المسار الثاني.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+            <a class="btn btn-success" href="../path2/" target="_top" style="text-decoration:none">➡️ المسار الثاني</a>
+            <button class="btn btn-light" onclick="restartGame()">🔄 إعادة اللعب</button>
+          </div>
+        `;
+      } else {
+        sfxWrong();
+        fb.style.color = '#dc2626';
+        fb.textContent = 'حاول مرة أخرى! تذكّر أن الثلج الصلب يتحول إلى ماء سائل بالحرارة.';
+      }
+    }
+
+    function restartGame() {
+      clearMissionTimers();
+      state = { score: 0, streak: 1, totalMistakes: 0, completed: {}, currentMission: null, lives: 3, missionMistakes: 0 };
+      document.getElementById('overlay').classList.add('hidden');
+      updateTopBar();
+      updateBuildingVisuals();
+      returnToCity();
+    }
+
+    window.onload = function() {
+      updateTopBar();
+      init3D();
+    };
+  </script>
+</body>
+</html>
