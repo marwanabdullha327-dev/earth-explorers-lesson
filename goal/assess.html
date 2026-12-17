@@ -33,6 +33,7 @@ function fmt(s){var m=Math.floor(s/60),x=s%60;return EEL.ar((m<10?"0":"")+m+":"+
 function tick(){var left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){left=0;over=true;clearInterval(iv)}tm.textContent=fmt(left)}
 
 
+try{var pb=JSON.parse(sessionStorage.getItem("eel.goal.bad")||"[]");pb.forEach(function(n){var c=document.querySelector('.chip[data-v="'+n+'"]');if(c&&HT[n]){c.textContent=HT[n];c.title=HT[n]}})}catch(e){}
 var NM=Object.keys(K);function nz(x){return x.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()}
 document.getElementById("gok").onclick=function(){var v=nz(document.getElementById("gin").value),fb=document.getElementById("gfb");
  var hit=v.length>1&&NM.some(function(n){var m=nz(n);return m===v||m.replace(/^ال/,"")===v||(v.length>3&&m.indexOf(v)>-1)});
@@ -46,8 +47,12 @@ document.getElementById("chk").onclick=function(){
  if(pass&&inTime)clearInterval(iv);
  var h='<h2>'+(pass&&inTime?"تحقق الهدف":"لم يتحقق الهدف بعد")+'</h2><p class="score">'+EEL.ar(ok)+' من ١٠</p><p>الدقة: '+EEL.ar(ok*10)+'٪، والمعيار ٨٠٪. زمنك: '+fmt(el)+(inTime?"":" (تجاوزتَ ٢٠ دقيقة)")+'.</p>';
  if(bad.length)h+='<div class="fb no"><b>راجع هذه الأجزاء:</b><ul>'+bad.map(function(v){return '<li>'+v+': من '+G[K[v]]+'، فهو '+HT[v]+'.</li>'}).join('')+'</ul></div>';
+ try{sessionStorage.setItem("eel.goal.bad",JSON.stringify(pass&&inTime?[]:bad))}catch(e){}
  if(pass&&inTime)h+='<a class="btn" href="../">عد إلى مركز الرصد</a>';
- else h+='<button class="btn alt" type="button" onclick="location.reload()">أعد المحاولة</button>';
+ else{var cnt={L:0,Q:0,V:0},top="L";bad.forEach(function(v){cnt[K[v]]++});Object.keys(cnt).forEach(function(k){if(cnt[k]>cnt[top])top=k});
+  if(bad.length)h+='<div class="fb"><b>للدعم:</b> أكثر أخطائك في «'+G[top]+'». راجع أجزاءها في الواقع المعزز، ثم أعد المحاولة. في المحاولة التالية سيظهر كل جزء أخطأت فيه بوصف وظيفته بدل اسمه.</div>';
+  else h+='<div class="fb"><b>للدعم:</b> أجبتَ بدقة كافية لكنك تجاوزت الوقت. راجع الأجزاء ثم أعد المحاولة.</div>';
+  h+='<p class="row"><a class="btn alt" href="https://mywebar.com/p/Project_1_d7uodm300a" target="_blank" rel="noopener">راجع في الواقع المعزز</a><a class="btn alt" href="../ar/" target="_blank" rel="noopener">مشهد بديل</a><a class="btn alt" href="../">مركز الرصد</a><button class="btn" type="button" onclick="location.reload()">أعد المحاولة</button></p>'}
  r.innerHTML=h;
  try{localStorage.setItem("eel.goal.v1",JSON.stringify({ok:ok,time:el}))}catch(e){}
 };
