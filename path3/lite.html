@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسار الثالث | مركز رصد الأرض</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<header class="top"><b>مركز رصد الأرض</b><a href="../">الرئيسية</a></header>
+<main class="wrap">
+
+<span class="badge">المسار الثالث: الخبير</span>
+<h1>غرفة العمليات 360</h1>
+<div class="card"><h3>مهمتك</h3>
+<p>أنت راصد خبير في مركز رصد الأرض. في الغرفة خمس محطات مرقمة. اقترب من كل محطة، نفّذ تجربتها داخل المشهد، ثم أجب عن سؤالها لتفتح المحطة التالية.</p>
+<p class="mini">الاستراتيجية: حل المشكلات. استدر بالجوال أو اسحب بالفأرة، واضغط الكرة البرتقالية المرقمة، أو استعمل الأزرار تحت المشهد.</p></div>
+<div class="card" style="padding:6px;position:sticky;top:4px;z-index:5"><a-scene id="sc" embedded vr-mode-ui="enabled:false" loading-screen="enabled:false" style="height:300px;width:100%;border-radius:12px">
+ <a-sky color="#12263F"></a-sky>
+ <a-circle rotation="-90 0 0" radius="40" color="#C9B48A"></a-circle>
+ <!-- sea + town (station 2) -->
+ <a-plane rotation="-90 0 0" position="20 0.02 -5" width="24" height="22" color="#1d6fa5" opacity=".9"></a-plane>
+ <a-box id="t1" class="hs" position="8.2 .5 -3.6" width=".9" height="1" depth=".9" color="#F4EBD9"></a-box>
+ <a-box id="t2" class="hs" position="8.4 .35 -5" width=".8" height=".7" depth=".8" color="#F4EBD9"></a-box>
+ <a-box id="t3" class="hs" position="8.1 .45 -6.4" width=".9" height=".9" depth=".9" color="#F4EBD9"></a-box>
+ <a-box id="wave" position="26 .6 -5" width=".6" height="1.2" depth="16" color="#7fd3ff" opacity=".8" visible="false"></a-box>
+ <a-ring id="epi" position="26 .06 -5" rotation="-90 0 0" radius-inner=".6" radius-outer=".8" color="#FF5A4F" visible="false"></a-ring>
+ <!-- building (station 3) -->
+ <a-entity id="bld" position="-7 0 6"><a-box class="hs" position="0 1 0" width="1.6" height="2" depth="1.6" color="#9fb3c8"></a-box><a-box position="0 2.2 0" width="1.9" height=".4" depth="1.9" color="#FF8A3D"></a-box></a-entity>
+ <!-- volcano (station 5) -->
+ <a-entity position="0 0 -16">
+  <a-cone id="vcone" class="hs" radius-bottom="5" radius-top="1.1" height="6" position="0 3 0" color="#5A4231"></a-cone>
+  <a-cone id="vcrat" radius-bottom="1.1" radius-top=".4" height=".5" position="0 6.2 0" color="#2b1d14"></a-cone>
+  <a-sphere id="vlava" radius=".6" position="0 7.2 0" color="#FF8A3D" animation="property:position;from:0 6.6 0;to:0 9.5 0;dur:2200;loop:true;dir:alternate;easing:easeInOutSine"></a-sphere>
+  <a-sphere id="vsm" radius=".9" position="0 9 0" color="#777" opacity=".6" animation="property:position;from:0 7 0;to:0 12 0;dur:3000;loop:true"></a-sphere>
+ </a-entity>
+ <!-- harrat field (station 4) -->
+ <a-circle id="hpad" class="hs" rotation="-90 0 0" position="8 .03 12" radius="4.6" color="#1b1411"></a-circle><a-entity id="harra" position="8 0 12" visible="false"></a-entity>
+ <a-entity id="pads"></a-entity>
+ <a-entity id="hss"></a-entity>
+ <a-camera id="cam" position="0 1.6 0" look-controls="reverseMouseDrag:true"><a-cursor color="#FF8A3D" fuse="false" raycaster="objects:.hs"></a-cursor></a-camera>
+</a-scene><div id="lbls" style="position:absolute;left:6px;right:6px;top:6px;height:300px;pointer-events:none;overflow:hidden;border-radius:12px"></div></div>
+<div class="row" id="hsbar"></div>
+<div class="card" id="info"><h3>ابدأ من المحطة ١</h3><p>اضغط الكرة المرقمة في المشهد أو زر المحطة.</p></div>
+<div class="card"><b>المحطات المنجزة: <span id="cnt">٠</span> من ٥</b></div>
+<div class="card" id="fin" hidden><h2>أكملت الجولة</h2><a class="btn" href="assess.html">اذهب إلى تقييم المسار</a></div>
+
+<!--IFACE-->
+<div class="card"><h2>المهارات والمعارف التي يعالجها المسار</h2><table><tr><th>الرمز</th><th>المهارة أو المعرفة</th></tr><tr><td>5.1</td><td>أنواع البراكين: نشط وساكن وخامد (جديد)</td></tr><tr><td>5.2</td><td>الحرّات ودلالتها على ثوران قديم في الجزيرة العربية (جديد)</td></tr><tr><td>5.3</td><td>مقارنة قوة زلزالين وطاقتيهما (جديد)</td></tr></table></div>
+<div class="card"><h2>الاستراتيجية وخطوات النشاط</h2><p><b>الاستراتيجية:</b> حل المشكلات</p><ol><li>يقرأ التلميذ مهمة الراصد الخبير.</li><li>يبدأ من المحطة ١ ويستدير حول المشهد بالجوال.</li><li>ينفّذ تجربة كل محطة داخل المشهد.</li><li>يجيب عن سؤال المحطة ليفتح التالية.</li><li>يصنّف أنواع البراكين ويفسّر الحرّات في مشهد الواقع المعزز.</li><li>يجتاز تقييم المسار ثم ينتقل إلى واجهة الهدف.</li></ol></div>
+<div class="card"><h2>دور المعلم ودور التلميذ</h2><table><tr><th>دور المعلم</th><th>دور التلميذ</th></tr><tr><td><ul><li>يطرح المشكلة ويحدّد المهمة.</li><li>يلاحظ التلاميذ ويطرح أسئلة تحدٍّ.</li><li>يناقش الحلول ويقترح تحسينها.</li></ul></td><td><ul><li>يحلّل المشكلة ويجرّب الحلول داخل المشهد.</li><li>يبرّر اختياره.</li><li>يجيب عن أسئلة المحطات.</li></ul></td></tr></table></div>
+<div class="card"><h2>التقنية الغامرة</h2><p>واقع معزز (WebAR) بـ MyWebAR، مع مشهد 360 بـ A-Frame</p><p><a href="https://mywebar.com/p/Project_0_jtymellevq">افتح مشهد الواقع المعزز</a> | <a href="./">افتح الجولة 360</a></p></div>
+<div class="card"><h2>تحليل النشاط وفق نموذج TPACK</h2><table><tr><th>العنصر</th><th>تحليل النشاط</th></tr><tr><td>التقنية (T)</td><td>مشهد WebAR في MyWebAR ومشهد 360 بـ A-Frame.</td></tr><tr><td>طريقة التدريس (P)</td><td>حل المشكلات: مهمة تحتاج تحليلًا وتجريبًا.</td></tr><tr><td>المحتوى (C)</td><td>أنواع البراكين، الحرّات، مقارنة قوة زلزالين.</td></tr><tr><td>التقنية والتدريس (TPK)</td><td>المشهد المحيط يتيح الاستكشاف من كل الاتجاهات.</td></tr><tr><td>التقنية والمحتوى (TCK)</td><td>المجسّمات تُظهر الفروق بين البراكين النشطة والساكنة والخامدة.</td></tr><tr><td>التدريس والمحتوى (PCK)</td><td>المشكلات تدفع التلميذ إلى التفسير بدل الحفظ.</td></tr><tr><td>التكامل (TPACK)</td><td>استكشاف غامر يوسّع التعلم بمحتوى إثرائي جديد.</td></tr></table></div>
+<div class="card"><h2>التقييم والتنقل</h2><p>بعد التقييم ينتقل التلميذ إلى واجهة الهدف التعليمي.</p><div class="row"><a class="btn" href="assess.html">تقييم المسار</a></div><div class="row"><a class="btn alt" href="../diagnostic/">الاختبار التشخيصي</a><a class="btn alt" href="../path1/">المسار الأول</a><a class="btn alt" href="../path2/">المسار الثاني</a><a class="btn alt" href="../path3/">المسار الثالث</a><a class="btn" href="../goal/">واجهة الهدف التعليمي</a></div></div>
+<!--/IFACE-->
+</main>
+<script src="../assets/vendor/aframe.min.js"></script><script src="../assets/js/engine.js"></script>
+<script>
+(function(){
+var A=EEL.ar,sc=document.getElementById("sc"),bar=document.getElementById("hsbar"),info=document.getElementById("info");
+var done={},unlocked=0,hsEl=[],btnEl=[];
+function $(id){return document.getElementById(id)}
+function el(tag,at,par){var e=document.createElement(tag);for(var k in at)e.setAttribute(k,at[k]);(par||sc).appendChild(e);return e}
+/* ---------- station data ---------- */
+var S=[
+ {n:"قوة الزلزال",x:-6,z:-5,y:2.6,h:"تُقاس قوة الزلزال بالدرجات. كل زيادة بمقدار درجة واحدة تعني طاقة أكبر بنحو ٣٠ ضعفًا."},
+ {n:"التسونامي",x:8.3,z:-5,y:2.4,h:"التسونامي أمواج ضخمة تنشأ عادةً عن زلزال في قاع المحيط."},
+ {n:"أخطار الزلازل",x:-7,z:6,y:3.6,h:"لا يمكن منع الزلازل، لكن يمكن تقليل خسائرها."},
+ {n:"حرّات الجزيرة العربية",x:8,z:12,y:2.6,h:"الحرّات مساحات واسعة من الصخور البركانية في الجزيرة العربية."},
+ {n:"أنواع البراكين",x:0,z:-16,y:11,h:"البراكين ثلاثة أنواع: نشط وساكن وخامد."}
+];
+/* ---------- helpers ---------- */
+function turn(i){
+ try{var lc=$("cam").components["look-controls"],y=lc.yawObject,p=lc.pitchObject,t=Math.atan2(-S[i].x,-S[i].z),f=y.rotation.y,n=0;
+  var d=Math.atan2(Math.sin(t-f),Math.cos(t-f)),iv=setInterval(function(){n++;y.rotation.y=f+d*n/20;p.rotation.x*=.8;if(n>=20)clearInterval(iv)},16)}catch(e){}
+}
+function mcq(box,q,opts,ans,ok){
+ var w=document.createElement("div");w.innerHTML="<p><b>"+q+"</b></p>";var fb=document.createElement("p");fb.className="fb";
+ var row=document.createElement("div");row.className="row";
+ EEL.shuffle(opts.map(function(o,i){return i})).forEach(function(i){var b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=opts[i];
+  b.onclick=function(){if(i===ans){fb.className="fb ok";fb.textContent="إجابة صحيحة.";row.querySelectorAll("button").forEach(function(x){x.disabled=true});ok()}else{fb.className="fb no";fb.textContent="ليست صحيحة. فكّر مرة أخرى."}};row.appendChild(b)});
+ w.appendChild(row);w.appendChild(fb);box.appendChild(w)
+}
+function finish(i){
+ if(done[i])return;done[i]=1;var c=Object.keys(done).length;$("cnt").textContent=A(c);
+ hsEl[i].setAttribute("color","#2FB8B0");btnEl[i].classList.add("ok");
+ if(i+1<5)unlock(i+1);
+ if(c===5)$("fin").hidden=false
+}
+function unlock(i){unlocked=Math.max(unlocked,i);hsEl[i].setAttribute("visible","true");btnEl[i].disabled=false}
+/* ---------- tasks ---------- */
+var T=[
+function(b){ /* 1 magnitude */
+ b.insertAdjacentHTML("beforeend",'<p>حرّك المنزلقين لتغيّر قوة زلزالين. لاحظ الكرتين في المشهد وقارن طاقتيهما.</p><label>الزلزال الأول: <b id="ma">٤</b> درجات<input id="ra" type="range" min="3" max="8" value="4" style="width:100%"></label><label>الزلزال الثاني: <b id="mb">٥</b> درجات<input id="rb" type="range" min="3" max="8" value="5" style="width:100%"></label><p class="fb" id="mr"></p><p class="mini">المطلوب: اجعل الفرق بينهما درجتين ثم أجب.</p>');
+ var pad=S[0],sa=el("a-sphere",{position:(pad.x-1)+" 1.6 "+pad.z,radius:".3",color:"#FF8A3D"}),sb=el("a-sphere",{position:(pad.x+1)+" 1.6 "+pad.z,radius:".3",color:"#FF5A4F"}),diff=1,asked=false;
+ function up(){var a=+$("ra").value,c=+$("rb").value;$("ma").textContent=A(a);$("mb").textContent=A(c);diff=Math.abs(c-a);
+  var r=Math.pow(30,diff);sa.setAttribute("radius",(.15+.12*(a-2)).toFixed(2));sb.setAttribute("radius",(.15+.12*(c-2)).toFixed(2));
+  $("mr").className="fb";$("mr").textContent=diff===0?"الزلزالان متساويان في القوة.":"طاقة الأقوى أكبر من طاقة الأضعف بنحو "+A(r)+" ضعف.";
+  if(diff===2&&!asked){asked=true;$("mr").className="fb ok";mcq(b,"فرق درجتين بين زلزالين يعني أن طاقة الأقوى أكبر بنحو:",["٦٠ ضعفًا","٩٠٠ ضعف","٣٠ ضعفًا","٢ ضعف"],1,function(){finish(0)})}}
+ $("ra").oninput=up;$("rb").oninput=up;up()
+},
+function(b){ /* 2 tsunami */
+ b.insertAdjacentHTML("beforeend",'<p>في قاع البحر شرق المدينة الساحلية حدث زلزال. اضغط الزر وراقب ما يحدث للمدينة.</p><div class="row"><button class="btn" id="go" type="button">أطلق الزلزال البحري</button><button class="btn alt" id="rs" type="button">أعد المشهد</button></div>');
+ var w=$("wave"),ep=$("epi"),fired=false,asked=false;
+ function reset(){w.setAttribute("visible","false");ep.setAttribute("visible","false");w.removeAttribute("animation");ep.removeAttribute("animation");w.setAttribute("position","26 .6 -5");w.setAttribute("scale","1 1 1");["t1","t2","t3"].forEach(function(t){$(t).setAttribute("color","#F4EBD9")});fired=false}
+ $("rs").onclick=reset;
+ $("go").onclick=function(){if(fired)return;fired=true;ep.setAttribute("visible","true");ep.setAttribute("animation","property:scale;from:1 1 1;to:5 5 5;dur:900;loop:3");
+  setTimeout(function(){w.setAttribute("visible","true");w.setAttribute("animation__m","property:position;to:9.2 1.6 -5;dur:3500;easing:easeInQuad");w.setAttribute("animation__s","property:scale;to:1 2.2 1;dur:3500;easing:easeInQuad")},900);
+  setTimeout(function(){["t1","t2","t3"].forEach(function(t){$(t).setAttribute("color","#2a4660")});
+   if(!asked){asked=true;mcq(b,"ما السبب الأكثر شيوعًا لنشوء التسونامي؟",["زلزال في قاع المحيط","هبوب رياح عادية","غروب الشمس","سقوط مطر خفيف"],0,function(){finish(1)})}},4600)}
+},
+function(b){ /* 3 hazards */
+ b.insertAdjacentHTML("beforeend",'<p>المبنى في المشهد يهتز. هل يمكن منع الزلازل؟ وكيف نقلل خسائرها؟ اختر الإجابة الصحيحة في كل سؤال.</p>');
+ var bl=$("bld");bl.setAttribute("animation","property:position;from:-7.08 0 6;to:-6.92 0 6;dur:70;loop:true;dir:alternate");
+ var n=0;function ok(){n++;if(n===2){bl.removeAttribute("animation");bl.setAttribute("position","-7 0 6");finish(2)}}
+ mcq(b,"هل يمكن منع حدوث الزلازل؟",["لا، لكن يمكن تقليل خسائرها","نعم، بإغلاق الصدوع","نعم، ببناء الأسوار","نعم، بإيقاف حركة الصفائح"],0,ok);
+ mcq(b,"أي مما يأتي يقلل خسائر الزلازل؟",["تدريب السكان على الإجراءات ورصد الزلازل بالأجهزة","تجاهل الاستعداد","ترك المباني دون فحص","السكن قرب الصدوع دون استعداد"],0,ok)
+},
+function(b){ /* 4 harrat */
+ b.insertAdjacentHTML("beforeend",'<p>اضغط الزر لتكشف الحرّة على الأرض، ثم أجب.</p><div class="row"><button class="btn" id="hv" type="button">اكشف الحرّة</button></div>');
+ var asked=false;
+ $("hv").onclick=function(){var h=$("harra");if(!h.children.length){for(var i=0;i<14;i++){var r=.5+Math.random()*.9;el("a-cone",{position:(Math.random()*7-3.5)+" "+(r/2)+" "+(Math.random()*7-3.5),"radius-bottom":r,"radius-top":".1",height:r,color:i%3?"#241b17":"#3a2a22"},h)}
+  0}
+  h.setAttribute("visible","true");turn(3);
+  if(!asked){asked=true;mcq(b,"ماذا تدل عليه الحرّات في الجزيرة العربية؟",["أن براكين ثارت هناك في الماضي","أنها مناطق بحرية","أنها جبال جليدية","أنها غابات كثيفة"],0,function(){finish(3)})}}
+},
+function(b){ /* 5 volcano types */
+ b.insertAdjacentHTML("beforeend",'<p>اختر نوع البركان وراقب القمة. ثم أجب عن السؤال.</p><div class="row"><button class="btn alt" data-v="a" type="button">نشط</button><button class="btn alt" data-v="d" type="button">ساكن</button><button class="btn alt" data-v="x" type="button">خامد</button></div><p class="fb" id="vt"></p>');
+ var seen={},asked=false,V={a:["نشط: ثار حديثًا ويمكن أن يثور من جديد.","#5A4231",1,true,true],d:["ساكن: لا يثور الآن لكنه قد يثور مستقبلًا.","#5A4231",1,false,true],x:["خامد: انتهى نشاطه ولن يثور.","#6b6b66",.75,false,false]};
+ b.querySelectorAll("[data-v]").forEach(function(btn){btn.onclick=function(){var v=V[btn.dataset.v];seen[btn.dataset.v]=1;turn(4);
+  $("vt").className="fb ok";$("vt").textContent=v[0];$("vcone").setAttribute("color",v[1]);$("vcone").setAttribute("scale","1 "+v[2]+" 1");
+  $("vlava").setAttribute("visible",v[3]);$("vsm").setAttribute("visible",v[3]);
+  if(Object.keys(seen).length===3&&!asked){asked=true;mcq(b,"أي نوع من البراكين ثار حديثًا ويمكن أن يثور من جديد؟",["النشط","الخامد","الساكن فقط","لا يوجد"],0,function(){finish(4)})}}})
+}
+];
+/* ---------- build ---------- */
+var OBJ={t1:1,t2:1,t3:1,hpad:3,vcone:4};
+Object.keys(OBJ).forEach(function(id){$(id).addEventListener("click",function(){open(OBJ[id])})});
+$("bld").querySelector(".hs").addEventListener("click",function(){open(2)});
+
+S.forEach(function(s,i){
+  var e=el("a-sphere",{class:"hs",position:s.x+" "+s.y+" "+s.z,radius:".5",color:"#FF8A3D",visible:i===0?"true":"false",animation:"property:position;from:"+s.x+" "+(s.y-.2)+" "+s.z+";to:"+s.x+" "+(s.y+.3)+" "+s.z+";dur:1200;loop:true;dir:alternate;easing:easeInOutSine"});
+ hsEl.push(e);
+ var b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=A(i+1)+". "+s.n;b.disabled=i!==0;b.onclick=function(){open(i)};bar.appendChild(b);btnEl.push(b);
+ e.addEventListener("click",function(){open(i)})
+});
+var lab=[],L=$("lbls");
+S.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="lab";b.style.pointerEvents="auto";b.onclick=function(){open(i)};L.appendChild(b);lab.push(b)});
+function paint(){
+ var cam=$("cam").getObject3D("camera");if(!cam){return}
+ var T=AFRAME.THREE,W=L.clientWidth,Hh=L.clientHeight;cam.updateMatrixWorld();
+ S.forEach(function(s,i){
+  var p=new T.Vector3(s.x,s.y+.9,s.z),c=p.clone().applyMatrix4(cam.matrixWorldInverse),b=lab[i],arrow="",x,y;
+  if(c.z>0){x=c.x>0?1:-1;y=0;arrow=c.x>0?"▶":"◀"}
+  else{p.project(cam);x=p.x;y=p.y;if(Math.abs(x)>.88){arrow=x>0?"▶":"◀";x=x>0?.88:-.88}if(y>.9)y=.9;if(y<-.9)y=-.9}
+  var hw=b.offsetWidth/2+4,px=(x+1)/2*W;px=Math.max(hw,Math.min(W-hw,px));b.style.left=px+"px";b.style.top=((1-y)/2*Hh)+"px";
+  b.className="lab"+(done[i]?" ok":i>unlocked?" lock":"");
+  b.textContent=A(i+1)+". "+s.n+(arrow?" "+arrow:"")
+ });
+ requestAnimationFrame(paint)
+}
+sc.addEventListener("loaded",function(){paint();setTimeout(function(){turn(0)},300)});
+function open(i){
+ if(i>unlocked){info.innerHTML="<h3>المحطة مقفلة</h3><p>أنجز المحطة "+A(i)+" أولًا.</p>";return}
+ turn(i);var s=S[i];info.innerHTML="<h3>المحطة "+A(i+1)+": "+s.n+"</h3><p>"+s.h+"</p>";
+ var box=document.createElement("div");info.appendChild(box);if(done[i]){box.innerHTML='<p class="fb ok">أنجزت هذه المحطة.</p>';return}
+ T[i](box)
+}
+})();
+</script>
+</body>
+</html>
