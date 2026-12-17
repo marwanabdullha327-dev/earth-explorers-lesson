@@ -83,7 +83,7 @@ window.runQuiz=function(opts){
     function resultAssess(right,n,pass){
       root.innerHTML="";var ok=right>=pass,c=el("div","card");
       var st=Math.round(right/n*3),stars="";for(var s=0;s<3;s++)stars+=s<st?"★":"☆";
-      c.innerHTML='<h2>'+(ok?"أحسنت، اجتزتَ التقييم":"لم تصل إلى معيار النجاح بعد")+'</h2><div class="score">'+ar(right)+' من '+ar(n)+'</div><div class="stars" aria-hidden="true">'+stars+'</div><p>معيار النجاح: '+ar(pass)+' إجابات صحيحة من '+ar(n)+'.</p>';
+      c.innerHTML='<h2>'+(ok?"أحسنت، اجتزتَ التقييم":"لم تصل إلى معيار النجاح بعد")+'</h2><div class="score">'+ar(right)+' من '+ar(n)+'</div><div class="stars" aria-hidden="true">'+stars+'</div><p>معيار النجاح: '+(pass===1?'إجابة صحيحة واحدة':ar(pass)+' إجابات صحيحة')+(n>1?' من '+ar(n):'')+'.</p>';
       var row=el("div","row");
       var cfg=opts[ok?"onPass":"onFail"]||{};
       if(cfg.href){var a=el("a","btn",esc(cfg.label));a.href=cfg.href;row.appendChild(a)}
