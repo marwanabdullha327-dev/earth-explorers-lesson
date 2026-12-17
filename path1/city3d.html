@@ -859,6 +859,7 @@
       camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 200);
       camera.position.set(0, 20, 28);
 
+      if(!(function(){try{var t=document.createElement('canvas');return !!(t.getContext('webgl')||t.getContext('experimental-webgl'))}catch(e){return false}})()){document.body.innerHTML='<div style="font:700 18px Tajawal,sans-serif;color:#F4EBD9;background:#12263F;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;direction:rtl"><div>جهازك أو متصفحك لا يدعم الرسوم ثلاثية الأبعاد (WebGL).</div><div style="font-weight:400">جرّب متصفحًا آخر أو جهازًا آخر، ثم عد إلى المسار.</div><a href="../" target="_top" style="color:#FF8A3D">العودة إلى مركز الرصد</a></div>';return}
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

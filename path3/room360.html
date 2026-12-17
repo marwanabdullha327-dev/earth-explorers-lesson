@@ -843,6 +843,7 @@
       camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 100);
       camera.position.set(0, 2.25, 0);
 
+      if(!(function(){try{var t=document.createElement('canvas');return !!(t.getContext('webgl')||t.getContext('experimental-webgl'))}catch(e){return false}})()){document.body.innerHTML='<div style="font:700 18px Tajawal,sans-serif;color:#F4EBD9;background:#12263F;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;direction:rtl"><div>جهازك أو متصفحك لا يدعم الرسوم ثلاثية الأبعاد (WebGL).</div><div style="font-weight:400">جرّب متصفحًا آخر أو جهازًا آخر، ثم عد إلى المسار.</div><a href="../" target="_top" style="color:#FF8A3D">العودة إلى مركز الرصد</a></div>';return}
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -998,10 +999,21 @@
       window.addEventListener('pointerup', onPointerUp);
 
       if (window.DeviceOrientationEvent) {
+        let lastAlpha = null;
         window.addEventListener('deviceorientation', (e) => {
-          if (isDragging || isLerping || e.alpha === null) return;
-          targetYaw = THREE.MathUtils.degToRad(-e.alpha) * 0.35;
+          if (e.alpha === null) return;
+          if (lastAlpha !== null && !isDragging && !isLerping) {
+            let d = e.alpha - lastAlpha;
+            if (d > 180) d -= 360; else if (d < -180) d += 360;
+            yaw += THREE.MathUtils.degToRad(d);
+            targetYaw = yaw;
+          }
+          lastAlpha = e.alpha;
         });
+        // iOS يتطلب إذنًا صريحًا عند أول لمسة
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          canvas.addEventListener('pointerdown', () => { DeviceOrientationEvent.requestPermission().catch(() => {}); }, { once: true });
+        }
       }
 
       focusStationCamera(1, false);
