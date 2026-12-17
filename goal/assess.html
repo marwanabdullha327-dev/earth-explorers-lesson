@@ -11,6 +11,8 @@
 <main class="wrap">
 
 <h1>تقييم الهدف: التصنيف</h1>
+<div class="card" id="gate"><h2>قبل التصنيف: استكشف بالواقع المعزز</h2><p>افتح نموذج الأرض بالواقع المعزز، واضغط جزءًا واحدًا على الأقل. ثم اكتب اسم جزء اكتشفته هناك.</p><p class="row"><a class="btn alt" href="https://mywebar.com/p/Project_1_d7uodm300a" target="_blank" rel="noopener">افتح الواقع المعزز</a><a class="btn alt" href="../ar/" target="_blank" rel="noopener">مشهد بديل</a></p><p><input id="gin" type="text" autocomplete="off" aria-label="اسم جزء من نموذج الأرض" placeholder="اسم الجزء" style="font:inherit;padding:10px;border-radius:10px;width:min(320px,100%)"> <button class="btn" id="gok" type="button">ابدأ التصنيف</button></p><div id="gfb" aria-live="polite"></div></div>
+<div id="work" hidden>
 <p>صنّف الأجزاء العشرة في المجموعات الثلاث. لديك ٢٠ دقيقة. اسحب الجزء أو اضغطه ثم اضغط المجموعة.</p>
 <div class="card"><b>الوقت: <span id="tm">٢٠:٠٠</span></b></div>
 <div id="dnd"><div class="pool row card" style="min-height:70px">
@@ -18,6 +20,7 @@
 <div class="bins"><div class="bin" data-k="L" data-name="طبقات الأرض"><h3>طبقات الأرض</h3><div class="slot"></div></div><div class="bin" data-k="Q" data-name="أجزاء الزلزال"><h3>أجزاء الزلزال</h3><div class="slot"></div></div><div class="bin" data-k="V" data-name="أجزاء البركان"><h3>أجزاء البركان</h3><div class="slot"></div></div></div></div>
 <p class="row"><button class="btn" id="chk" type="button">تحقق من تصنيفي</button><a class="btn alt" href="./">العودة إلى واجهة الهدف</a></p>
 <div class="card" id="res" hidden aria-live="polite"></div>
+</div>
 
 </main>
 <script src="../assets/js/engine.js"></script><script src="../assets/js/dnd.js"></script>
@@ -25,9 +28,16 @@
 (function(){
 var K={"القشرة الأرضية":"L","الوشاح":"L","اللب الخارجي":"L","اللب الداخلي":"L","بؤرة الزلزال":"Q","المركز السطحي":"Q","الصدع":"Q","الفوهة":"V","فتحة البركان":"V","خزان الماجما":"V"};
 var G={L:"طبقات الأرض",Q:"أجزاء الزلزال",V:"أجزاء البركان"},HT={"القشرة الأرضية":"طبقة صخرية رقيقة هي سطح الأرض الخارجي","الوشاح":"أسمك طبقات الأرض وتقع تحت القشرة","اللب الخارجي":"طبقة سائلة تحيط باللب الداخلي","اللب الداخلي":"طبقة صلبة في مركز الأرض","بؤرة الزلزال":"النقطة داخل الأرض التي يبدأ منها الزلزال","المركز السطحي":"النقطة على السطح فوق بؤرة الزلزال مباشرة","الصدع":"شق في القشرة تتحرك عنده الصخور","الفوهة":"فتحة في قمة البركان تخرج منها المواد","فتحة البركان":"المجرى الذي تصعد منه الماجما إلى السطح","خزان الماجما":"مكان تتجمع فيه الماجما تحت البركان"};
-var d=initDnd({root:"#dnd"}),t0=Date.now(),LIM=1200,over=false,tm=document.getElementById("tm");
+var d=initDnd({root:"#dnd"}),t0=Date.now(),LIM=1200,over=false,tm=document.getElementById("tm"),iv;
 function fmt(s){var m=Math.floor(s/60),x=s%60;return EEL.ar((m<10?"0":"")+m+":"+(x<10?"0":"")+x)}
-var iv=setInterval(function(){var left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){left=0;over=true;clearInterval(iv)}tm.textContent=fmt(left)},500);
+function tick(){var left=LIM-Math.floor((Date.now()-t0)/1000);if(left<=0){left=0;over=true;clearInterval(iv)}tm.textContent=fmt(left)}
+
+
+var NM=Object.keys(K);function nz(x){return x.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()}
+document.getElementById("gok").onclick=function(){var v=nz(document.getElementById("gin").value),fb=document.getElementById("gfb");
+ var hit=v.length>1&&NM.some(function(n){var m=nz(n);return m===v||m.replace(/^ال/,"")===v||(v.length>3&&m.indexOf(v)>-1)});
+ if(!hit){fb.innerHTML='<div class="fb no">لم أتعرف على هذا الاسم. افتح الواقع المعزز، واضغط جزءًا لتقرأ اسمه، ثم اكتبه كما يظهر.</div>';return}
+ document.getElementById("gate").hidden=true;document.getElementById("work").hidden=false;t0=Date.now();iv=setInterval(tick,500)};
 document.getElementById("chk").onclick=function(){
  var p=d.placed(),n=Object.keys(p).length,r=document.getElementById("res");r.hidden=false;
  if(n<10){r.innerHTML='<div class="fb no">ضع الأجزاء العشرة أولًا. بقي '+EEL.ar(10-n)+'.</div>';return}
