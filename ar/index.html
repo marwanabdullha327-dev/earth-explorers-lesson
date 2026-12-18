@@ -13,10 +13,10 @@
 <span class="badge">المسار الثاني: الراصد</span>
 <h1>الواقع المعزز: الأرض والزلزال والبركان على مكتبك</h1>
 <div class="card"><p>اضغط الزر «ضعه على مكتبك» ووجّه الكاميرا إلى سطح مستوٍ. اضغط الأرقام البرتقالية لتعرف اسم كل جزء ووظيفته، واستمع إلى الصوت.</p>
-<p class="mini">يعمل على أندرويد (Chrome) وعلى آيفون (Safari) دون تحميل تطبيق. وافق على استعمال الكاميرا عند السؤال.</p></div>
-<div class="card" style="padding:6px"><model-viewer id="mv" src="../assets/models/hub.glb" alt="نماذج: طبقات الأرض، الزلزال، البركان" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" camera-orbit="0deg 80deg 5m" camera-target="-3.7m 0m 0m" min-camera-orbit="auto auto 2m" max-camera-orbit="auto auto 30m" shadow-intensity="1" exposure="1.1" style="width:100%;height:340px;border-radius:12px;background:#12263F;--min-hotspot-opacity:1">
+<p class="mini">«ضعه على مكتبك» يفتح الواقع المعزز الكامل على أندرويد (Chrome) وآيفون (Safari). «افتح الكاميرا» يعمل على أي جهاز له كاميرا: يظهر النموذج فوق صورة الكاميرا، وتدوّره بإصبعك وتكبّره بإصبعين. وافق على استعمال الكاميرا عند السؤال.</p></div>
+<div class="card" style="padding:6px"><div id="stage" style="position:relative;border-radius:12px;overflow:hidden;background:#12263F"><video id="cam" playsinline muted autoplay style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><model-viewer id="mv" src="../assets/models/hub.glb" alt="نماذج: طبقات الأرض، الزلزال، البركان" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls touch-action="pan-y" camera-orbit="0deg 80deg 5m" camera-target="-3.7m 0m 0m" min-camera-orbit="auto auto 2m" max-camera-orbit="auto auto 30m" shadow-intensity="1" exposure="1.1" style="position:relative;width:100%;height:340px;background:transparent;--min-hotspot-opacity:1">
 <button slot="ar-button" class="btn" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%)">ضعه على مكتبك</button>
-</model-viewer><div class="row" id="tabs" style="margin-top:8px"><button class="btn" type="button" data-g="0">طبقات الأرض</button><button class="btn alt" type="button" data-g="1">الزلزال</button><button class="btn alt" type="button" data-g="2">البركان</button><button class="btn alt" type="button" data-g="3">الكل</button></div></div>
+</model-viewer></div><div class="row" style="margin-top:8px"><button class="btn" type="button" id="deskBtn">ضعه على مكتبك</button><button class="btn alt" type="button" id="camBtn">افتح الكاميرا</button></div><p class="mini" id="arMsg" role="status" style="margin:8px 0 0"></p><div class="row" id="tabs" style="margin-top:8px"><button class="btn" type="button" data-g="0">طبقات الأرض</button><button class="btn alt" type="button" data-g="1">الزلزال</button><button class="btn alt" type="button" data-g="2">البركان</button><button class="btn alt" type="button" data-g="3">الكل</button></div></div>
 <div class="card" id="pinfo"><h3>اضغط رقمًا في النموذج</h3><p>أو اختر الجزء من القائمة أسفل.</p></div>
 <div class="card"><h3>الأجزاء العشرة</h3><div class="row" id="plist"></div></div>
 <div class="card"><div class="row"><a class="btn" href="../path2/">عودة إلى مختبر المحاكاة</a><a class="btn alt" href="../path2/assess.html">تقييم المسار الثاني</a></div></div>
@@ -48,6 +48,25 @@ P.forEach(function(p,i){
  h.onclick=function(){pick(i)};mv.appendChild(h);
  var b=document.createElement("button");b.className="btn alt";b.type="button";b.textContent=A(i+1)+". "+p[0];b.onclick=function(){pick(i)};list.appendChild(b)
 })
+
+var note="",cam=document.getElementById("cam"),msg=document.getElementById("arMsg"),cb=document.getElementById("camBtn"),st=null;
+function stopCam(){if(st){st.getTracks().forEach(function(t){t.stop()});st=null}cam.style.display="none";cam.srcObject=null;cb.textContent="افتح الكاميرا";cb.className="btn alt"}
+cb.onclick=function(){
+ if(st){stopCam();msg.textContent="";return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent="هذا المتصفح لا يدعم الكاميرا. جرّب Chrome أو Safari على الهاتف.";return}
+ msg.textContent="جارٍ فتح الكاميرا... وافق على الإذن إذا ظهر.";
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}).then(function(s){
+  st=s;cam.srcObject=s;cam.style.display="block";cam.play().catch(function(){});cb.textContent="أغلق الكاميرا";cb.className="btn";
+  msg.textContent=note+"الكاميرا تعمل. دوّر النموذج بإصبعك، وكبّره بإصبعين، واضغط الأرقام لتعرف الأجزاء."
+ }).catch(function(e){
+  msg.textContent=(e&&e.name==="NotAllowedError")?"لم يُسمح بالكاميرا. اسمح بها من إعدادات الموقع في المتصفح ثم اضغط الزر مرة أخرى.":(e&&e.name==="NotFoundError")?"لم أجد كاميرا في هذا الجهاز.":"تعذّر فتح الكاميرا. أغلق التطبيقات الأخرى التي تستعملها وحاول مرة أخرى."
+ })
+};
+document.getElementById("deskBtn").onclick=function(){
+ if(mv.canActivateAR){mv.activateAR();return}
+ note="وضع الواقع المعزز الكامل غير متاح على هذا الجهاز (يحتاج أندرويد مع Google Play Services أو آيفون)، فعرضت النموذج فوق الكاميرا. ";
+ if(!st)cb.click();else msg.textContent=note
+};
 })();
 </script>
 </body>
